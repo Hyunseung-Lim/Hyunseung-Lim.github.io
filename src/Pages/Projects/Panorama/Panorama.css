@@ -139,7 +139,7 @@
   margin: 0 0 0.75rem;
   text-align: center;
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 .panorama-table__interactive-cell {
@@ -168,7 +168,7 @@
 }
 
 .panorama-table code {
-  font-size: 0.85em;
+  font-size: 0.8em;
   background: rgba(110, 118, 144, 0.12);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
@@ -184,7 +184,7 @@
 .panorama-diagram h3,
 .panorama-diagram h4 {
   margin: 0 0 0.75rem;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -195,7 +195,7 @@
 
 @media (max-width: 768px) {
   .diagram-process h3 {
-    font-size: 0.86rem;
+    font-size: 0.8rem;
   }
 }
 
@@ -319,7 +319,7 @@
 }
 
 .process-doc__label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   line-height: 1.1;
   color: var(--text-secondary, #666666);
 }
@@ -431,7 +431,7 @@
 }
 
 .dataset-title {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--pn-c10);
   display: block;
@@ -445,7 +445,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--text-secondary, #555555);
   width: 100%;
 }
@@ -458,7 +458,7 @@
 }
 
 .dataset-claims__row {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   line-height: 1.3;
   padding: 0.18rem 0.35rem;
   color: var(--text-secondary, #555555);
@@ -506,7 +506,7 @@
 }
 
 .dataset-card__subtitle {
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   color: var(--text-secondary, #555555);
   line-height: 1.25;
   display: flex;
@@ -570,7 +570,7 @@
 
 .benchmark-card__title {
   margin: 0.1rem 0 0.05rem;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: 0.01em;
@@ -627,7 +627,7 @@
 
 .benchmark-card__body p {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-secondary, #666666);
 }
 
@@ -639,7 +639,7 @@
 }
 
 .benchmark-card__body .benchmark-options span {
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
   background: var(--pn-c14);
@@ -655,7 +655,7 @@
   }
 
   .benchmark-card__body .benchmark-options span {
-    font-size: 0.56rem;
+    font-size: 0.55rem;
   }
 }
 
@@ -864,12 +864,12 @@
   font-weight: 600;
   color: var(--text-primary);
   width: 22%;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
 }
 
 .panorama-benchmark-table__value {
   color: var(--text-primary);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
 }
 
 .panorama-benchmark-table__value--highlight {
@@ -880,7 +880,7 @@
   text-align: center;
   font-weight: 600;
   color: var(--text-primary);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
 }
 
 .panorama-benchmark-table__row--divider td {

@@ -272,22 +272,22 @@ const PAPER_CSS = `
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
 main{max-width:760px;margin:0 auto;padding:40px 24px 80px}
-nav{font-size:14px}
+nav{font-size:0.875rem}
 nav a{color:var(--muted);text-decoration:none}
 nav a+a{margin-left:16px}
 nav a:hover{color:var(--fg)}
-h1{font-size:26px;line-height:1.35;font-weight:600;margin:28px 0 14px}
-.authors{font-size:16px;margin:0 0 6px}
-.venue{color:var(--muted);margin:0 0 22px;font-size:15px}
+h1{font-size:1.625rem;line-height:1.35;font-weight:600;margin:28px 0 14px}
+.authors{font-size:1rem;margin:0 0 6px}
+.venue{color:var(--muted);margin:0 0 22px;font-size:0.875rem}
 .muted{color:var(--muted)}
-.award{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px}
+.award{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:0.75rem}
 .links{margin:0 0 8px}
-.links a{display:inline-block;margin:0 8px 8px 0;padding:7px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);font-size:14px;font-weight:500}
+.links a{display:inline-block;margin:0 8px 8px 0;padding:7px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);font-size:0.875rem;font-weight:500}
 .links a.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:40px 0 10px}
-.abstract{font-size:15.5px;text-align:justify}
-pre{background:var(--chip);padding:16px;border-radius:10px;overflow-x:auto;font-size:12.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;margin:0}
-footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+h2{font-size:0.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:40px 0 10px}
+.abstract{font-size:0.95rem;text-align:justify}
+pre{background:var(--chip);padding:16px;border-radius:10px;overflow-x:auto;font-size:0.75rem;line-height:1.5;white-space:pre-wrap;word-break:break-word;margin:0}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:0.8rem}
 footer a{color:inherit}
 `.trim();
 
@@ -399,14 +399,14 @@ ${r.abstract ? `<h2>Abstract</h2>\n<p>${escapeHtml(r.abstract)}</p>` : ''}
 
 const LIST_CSS = `
 .prerender{max-width:900px;margin:0 auto;padding:40px 24px 80px;font-family:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.6}
-.prerender nav a{color:inherit;opacity:.7;text-decoration:none;font-size:14px;margin-right:16px}
-.prerender h1{font-size:26px;font-weight:600;margin:24px 0 8px}
-.prerender h2{font-size:15px;font-weight:600;letter-spacing:.06em;margin:32px 0 8px;opacity:.7}
+.prerender nav a{color:inherit;opacity:.7;text-decoration:none;font-size:0.875rem;margin-right:16px}
+.prerender h1{font-size:1.625rem;font-weight:600;margin:24px 0 8px}
+.prerender h2{font-size:0.875rem;font-weight:600;letter-spacing:.06em;margin:32px 0 8px;opacity:.7}
 .prerender ul{list-style:none;padding:0;margin:0}
 .prerender li{padding:12px 0;border-bottom:1px solid rgba(127,127,127,.25)}
 .prerender li a.t{color:inherit;font-weight:600;text-decoration:none}
-.prerender .a,.prerender .v{font-size:14px;opacity:.8}
-.prerender .l a{font-size:13px;margin-right:12px;color:inherit}
+.prerender .a,.prerender .v{font-size:0.875rem;opacity:.8}
+.prerender .l a{font-size:0.8rem;margin-right:12px;color:inherit}
 `.trim();
 
 function renderListMarkup(records) {

@@ -319,7 +319,7 @@
 
 .crafteam-stepper__label {
   margin-top: 0.15rem;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: #4a4e73;
   font-weight: 600;
   line-height: 1.2;
@@ -374,14 +374,14 @@
 
 .crafteam-step__intro h3 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   text-align: left;
 }
 
 .crafteam-step__intro p {
   margin: 0 0 0.35rem;
   color: #5b5f73;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   text-align: left;
 }
 
@@ -407,7 +407,7 @@
 }
 
 .crafteam-field__hint {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--ct-c82);
   margin: 0;
 }
@@ -425,7 +425,7 @@
 .crafteam-field-group > p {
   margin: 0.25rem 0 0;
   color: var(--ct-c82);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .crafteam-composition-options {
@@ -476,7 +476,7 @@
 .crafteam-composition-option p {
   margin: 0.4rem 0 0;
   color: var(--ct-c83);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 .crafteam-team-preview {
@@ -505,7 +505,7 @@
   padding: 0.45rem 1rem;
   border-radius: var(--radius-inner);
   background: transparent;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--ct-c84);
 }
 
@@ -561,7 +561,7 @@
 .crafteam-relations-preview__body {
   padding: 1rem;
   background: var(--ct-c41);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--ct-c42);
 }
 
@@ -609,7 +609,7 @@
 }
 
 .crafteam-member-config__count {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: #6a708f;
 }
 
@@ -676,7 +676,7 @@
 
 .crafteam-member-tab__status {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--ct-c44);
 }
 
@@ -782,7 +782,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: #2c3254;
   text-align: left;
 }
@@ -818,7 +818,7 @@
 .crafteam-member-skills__header small {
   font-weight: 400;
   color: var(--ct-c85);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 .crafteam-skill-pills {
@@ -832,7 +832,7 @@
   border-radius: 6px;
   padding: 0.4rem 0.9rem;
   background: transparent;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   cursor: pointer;
 }
 
@@ -871,7 +871,7 @@
   border-radius: 8px;
   background: var(--ct-c50);
   padding: 0.3rem 0.65rem;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   cursor: pointer;
   color: var(--ct-c51);
 }
@@ -1044,7 +1044,7 @@
 .crafteam-role-card__summary-title {
   font-weight: 600;
   color: var(--ct-c84);
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   text-align: left;
 }
 
@@ -1052,7 +1052,7 @@
   color: var(--text-primary);
 }
 .crafteam-role-card__summary-status {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: #5e627d;
 }
 
@@ -1068,7 +1068,7 @@
   padding: 0.65rem 0.8rem;
   background: var(--ct-c55);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   cursor: pointer;
 }
 
@@ -1085,7 +1085,7 @@
   background: var(--ct-c58);
   color: var(--ct-c59);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 .crafteam-step--basic {
@@ -1164,7 +1164,7 @@
 .crafteam-relationship-card p {
   margin: 0 0 0.45rem;
   color: #435ec5;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   line-height: 1.5;
 }
 
@@ -1258,7 +1258,7 @@
 
 .crafteam-team-card__topic {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--ct-c17);
   line-height: 1.5;
   text-align: left;
@@ -1313,7 +1313,7 @@
 
 
 .crafteam-team-graph__node-label {
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 600;
   fill: var(--ct-c23);
 }
@@ -1456,7 +1456,7 @@
 
 .crafteam-relationship-line__label {
   fill: var(--ct-c87);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   text-anchor: middle;
 }
 
@@ -1477,7 +1477,7 @@
 
 .crafteam-relationship-edge__remove text {
   fill: var(--ct-c66);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
@@ -1511,7 +1511,7 @@
 
 .crafteam-relationship-node__initial {
   fill: var(--ct-c72);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   text-anchor: middle;
   dominant-baseline: middle;
   font-weight: 600;
@@ -1521,7 +1521,7 @@
 .crafteam-relationship-node__label,
 .crafteam-relationship-node__sublabel {
   fill: #4b4f66;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   text-anchor: middle;
 }
 
@@ -1535,7 +1535,7 @@
 }
 
 .crafteam-role-card p {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: #4d526c;
 }
 
@@ -1731,7 +1731,7 @@
 }
 
 .crafteam-shared-panel__icon {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   line-height: 1;
 }
 
@@ -1743,7 +1743,7 @@
 }
 
 .crafteam-shared-panel__intro p {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   line-height: 1.5;
   color: #435ec5;
 }

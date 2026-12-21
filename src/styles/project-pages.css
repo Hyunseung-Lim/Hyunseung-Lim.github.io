@@ -174,7 +174,7 @@
 .project-page .project-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   line-height: 1.5;
   color: var(--text-primary);
 }
@@ -220,7 +220,7 @@
 
 /* Figure / table caption and small notes */
 .project-page .project-caption {
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   line-height: 1.6;
   color: var(--text-secondary);
   margin: 0.75rem auto 0;
@@ -228,7 +228,7 @@
 
 @media (max-width: 768px) {
   .project-page .project-table {
-    font-size: 0.68rem;
+    font-size: 0.65rem;
   }
 
   .project-page .project-table th,
@@ -255,7 +255,7 @@
 .project-page .section-list {
   padding-left: 1.5rem;
   margin: 1rem 0;
-  font-size: 1rem;
+  font-size: 0.95rem; /* same as .section-text */
   line-height: 1.65;
   color: var(--text-primary, #333333);
 }
@@ -400,7 +400,7 @@
 }
 
 .meta-value {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--text-secondary, #666666);
   opacity: 0.8;
@@ -454,16 +454,16 @@
   }
 
   .project-subtitle {
-    font-size: 0.86rem;
+    font-size: 0.8rem;
     margin-bottom: 0.8rem;
   }
 
   .meta-label {
-    font-size: 0.74rem;
+    font-size: 0.7rem;
   }
 
   .meta-value {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
   }
 
   .project-award-badge {
@@ -489,7 +489,7 @@
 }
 
 .section-title {
-  font-size: 1.65rem;
+  font-size: 1.625rem;
   font-weight: 600;
   margin: 0 0 1rem 0;
   letter-spacing: 0.02em;
@@ -499,7 +499,7 @@
 /* Vertical rhythm: headings and paragraphs carry a bottom margin only, so the title→body gap is 1rem
    everywhere (flex columns cannot collapse margins, so top margins are never relied on). */
 .project-page .section-text {
-  font-size: 1rem;
+  font-size: 0.95rem; /* 15.2px */
   line-height: 1.65;
   color: var(--text-primary, #333333);
   text-align: left;
@@ -512,7 +512,7 @@
 
 .project-page .section-text.section-text--small,
 .project-page .section-text--small {
-  font-size: 0.9rem;
+  font-size: 0.875rem; /* 14px */
   line-height: 1.55;
   color: var(--text-secondary, #5d6273);
 }
@@ -523,12 +523,12 @@
   }
 
   .project-page .section-text {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
   }
 
   .project-page .section-text.section-text--small,
   .project-page .section-text--small {
-    font-size: 0.74rem;
+    font-size: 0.7rem;
   }
 }
 /* ------------------------------------------------------------------ type hierarchy
@@ -551,7 +551,7 @@
 .project-page .section-subtitle {
   font-weight: 600;
   color: var(--text-primary, #1f1f1f);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   line-height: 1.3;
   margin: 0 0 0.75rem;
   text-align: left;
@@ -582,7 +582,7 @@
 
 @media (max-width: 480px) {
   .project-page .section-subtitle {
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 
   .project-page .section-subtitle--small {

@@ -38,7 +38,7 @@
     background: transparent;
     cursor: pointer;
     border-radius: 6px;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 500;
     color: var(--segmented-text);
     transition: color var(--theme-transition-speed) var(--theme-transition-easing);

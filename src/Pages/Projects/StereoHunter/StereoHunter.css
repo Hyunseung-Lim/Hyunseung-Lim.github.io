@@ -47,7 +47,7 @@
   border-radius: 50%;
   background: var(--sh-c2);
   color: var(--sh-c1);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 @media (max-width: 480px) {
@@ -130,7 +130,7 @@
 @media (max-width: 480px) {
   .project-page--stereohunter .stereohunter-view-toggle__btn,
   .project-page--stereohunter .stereohunter-scale-toggle__btn {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     padding: 0.32rem 0.65rem;
   }
 }
@@ -140,7 +140,7 @@
   flex-wrap: wrap;
   gap: 0.6rem 1rem;
   margin-bottom: 1.2rem;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--text-secondary, #4d4f5f);
   justify-content: center;
 }
@@ -161,7 +161,7 @@
 
   .project-page--stereohunter .stereohunter-view-toggle__btn,
   .project-page--stereohunter .stereohunter-scale-toggle__btn {
-    font-size: 0.68rem;
+    font-size: 0.65rem;
   }
 }
 
@@ -242,7 +242,7 @@
   align-items: flex-end;
   min-width: 60px;
   flex: 0 0 85px;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   text-align: right;
 }
 
@@ -263,7 +263,7 @@
 
 .project-page--stereohunter .stereohunter-quantitative__label {
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--text-primary);
   white-space: nowrap;
 }
@@ -314,7 +314,7 @@
 
 .project-page--stereohunter .stereohunter-target-row__name {
   font-weight: 600;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   white-space: nowrap;
 }
 
@@ -346,7 +346,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: #fff;
   padding: 0 0.25rem;
@@ -395,7 +395,7 @@
   color: var(--sh-c1);
   padding: 0.15rem 0.4rem;
   border-radius: 0.35rem;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;

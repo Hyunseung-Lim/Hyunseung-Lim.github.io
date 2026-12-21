@@ -81,7 +81,7 @@
 }
 
 .project-page--feed-o-meter .feedometer-dr1-persona__details {
-  font-size: 0.9rem;
+  font-size: 0.875rem; /* supporting-text size, like .section-text--small */
   line-height: 1.6;
   color: var(--text-primary, #1f1f1f);
   text-align: left;
@@ -117,7 +117,7 @@
   }
 
   .project-page--feed-o-meter .feedometer-dr1-persona__details {
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     text-align: center;
   }
 
@@ -221,7 +221,7 @@
 }
 
 .project-page--feed-o-meter .feedometer-categorization__count {
-  font-size: 0.82em;
+  font-size: 0.8em;
   color: var(--text-secondary, #5a5e70);
   display: inline-block;
 }
@@ -275,7 +275,7 @@
   display: flex;
   gap: 1rem;
   justify-content: center;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-secondary, #4a4f62);
 }
@@ -309,12 +309,12 @@
 
 .project-page--feed-o-meter .feedometer-findings-metric {
   font-weight: 600;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--text-primary, #1f1f1f);
 }
 
 .project-page--feed-o-meter .feedometer-findings-significance {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--text-secondary, #5a5e70);
 }
 
@@ -363,11 +363,11 @@
   }
 
   .project-page--feed-o-meter .feedometer-findings-metric {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
   }
 
   .project-page--feed-o-meter .feedometer-findings-significance {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
   }
 
   .project-page--feed-o-meter .feedometer-findings-bar-track {
@@ -419,7 +419,7 @@
 }
 
 .feedometer-ui__brand-text span {
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   line-height: 1.1;
 }
 
@@ -473,7 +473,7 @@
 
 .feedometer-panel h3 {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
 }
 
 .feedometer-idea-header {
@@ -499,7 +499,7 @@
   border: none;
   background: var(--fm-c12);
   padding: 0.65rem 0.8rem;
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--fm-c11);
   letter-spacing: 0.01em;
@@ -528,7 +528,7 @@
   border-radius: 0;
   padding: 0.85rem 1rem 1rem;
   border: none;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: #212535;
   line-height: 1.35;
   text-align: left;
@@ -553,7 +553,7 @@
 }
 
 .feedometer-idea-goals__label {
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 700;
   color: var(--fm-c7);
   line-height: 1.35;
@@ -566,7 +566,7 @@
 
 .feedometer-idea-goals__description {
   margin: 0;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   color: #444b67;
   line-height: 1.35;
   flex: 1;
@@ -592,11 +592,11 @@
 
 .feedometer-idea-card__header h3 {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 .feedometer-idea-card__header span {
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   color: #757a90;
 }
 
@@ -607,7 +607,7 @@
   font-weight: 700;
   padding: 0.3rem 0.75rem;
   border-radius: 8px;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -684,7 +684,7 @@
   background: var(--fm-c8);
   border-radius: var(--radius-frame);
   padding: 0.25rem 0.7rem;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   line-height: 1.34;
   color: #242942;
   text-align: left;
@@ -697,7 +697,7 @@
 
 .feedometer-chat-bubble__speaker {
   font-weight: 600;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   letter-spacing: 0.02em;
   color: var(--fm-c6);
 }
@@ -719,7 +719,7 @@
   border: 0;
   resize: none;
   width: 100%;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   min-height: 36px;
   font-family: inherit;
   background: transparent;
@@ -765,7 +765,7 @@
 
 .feedometer-mentee-card__title {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   color: #1f2a44;
   text-align: left;
 }
@@ -836,12 +836,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: #3f4661;
 }
 
 .feedometer-mentee-card__level strong {
-  font-size: 0.74rem;
+  font-size: 0.7rem;
 }
 
 .feedometer-feedback-panel {
@@ -856,7 +856,7 @@
 
 .feedometer-feedback-panel h4 {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: #202944;
   text-align: left;
 }
