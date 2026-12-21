@@ -1,130 +1,56 @@
 import { useMemo } from 'react';
-import structuredTeams from '../../../Data/structured_teams.json';
+// Anonymized team data built by scripts/build-crafteam-teams.mjs from the raw study export in private/ (git-ignored).
+// Never import the raw export: everything under src/ ships in the public bundle.
+import crafteamTeams from '../../../Data/crafteam_teams.json';
 
 const GRAPH_WIDTH = 260;
 const GRAPH_HEIGHT = 200;
 const GRAPH_PADDING = 32;
 const OWNER_NODE_RADIUS = 14;
 const AGENT_NODE_RADIUS = 10;
-
-const safeParseJSON = (value, fallback) => {
-  if (!value || typeof value !== 'string') {
-    return fallback;
-  }
-
-  try {
-    return JSON.parse(value);
-  } catch {
-    return fallback;
-  }
-};
-
-const calculateActivityStats = (chatMessages = []) => {
-  if (!Array.isArray(chatMessages) || chatMessages.length === 0) {
-    return { ideaGeneration: 0, evaluation: 0, feedback: 0, request: 0 };
-  }
-
-  let ideaGeneration = 0;
-  let evaluation = 0;
-  let feedback = 0;
-  let request = 0;
-
-  chatMessages.forEach((message) => {
-    if (typeof message === 'string') {
-      try {
-        message = JSON.parse(message);
-      } catch {
-        return;
-      }
-    }
-
-    if (message?.type === 'system' && typeof message.payload === 'object') {
-      const content = message.payload?.content ?? '';
-      if (typeof content === 'string') {
-        if (content.includes('아이디어를 생성')) {
-          ideaGeneration += 1;
-        } else if (content.includes('아이디어를 평가')) {
-          evaluation += 1;
-        } else if (content.includes('피드백')) {
-          feedback += 1;
-        }
-      }
-    } else if (message?.type === 'make_request') {
-      request += 1;
-    } else if (message?.type === 'feedback_session_summary') {
-      feedback += 1;
-    }
-  });
-
-  return { ideaGeneration, evaluation, feedback, request };
-};
-
-const buildAgentLookups = (team) => {
-  const agents = Array.isArray(team.agents) ? team.agents : [];
-  const byId = new Map();
-  const byNodeKey = new Map();
-
-  agents.forEach((agent) => {
-    if (agent.agentId) {
-      byId.set(agent.agentId, agent);
-    }
-    if (agent.node_key) {
-      byNodeKey.set(agent.node_key, agent);
-    }
-  });
-
-  return { byId, byNodeKey };
-};
+const OWNER_NODE = '나';
 
 const normalizePositions = (team, ownerGraphLabel = 'Me') => {
-  const nodePositions = safeParseJSON(team.team_info?.nodePositions, {});
-  const hasPositions = nodePositions && Object.keys(nodePositions).length > 0;
-  const { byNodeKey } = buildAgentLookups(team);
+  const agentsByKey = new Map((team.agents ?? []).map((agent) => [agent.key, agent]));
   const nodes = [];
 
-  if (hasPositions) {
-    Object.entries(nodePositions).forEach(([nodeKey, position]) => {
-      if (!position || typeof position.x !== 'number' || typeof position.y !== 'number') {
-        return;
-      }
+  Object.entries(team.positions ?? {}).forEach(([key, position]) => {
+    if (key === OWNER_NODE) {
+      nodes.push({
+        id: 'owner',
+        key: OWNER_NODE,
+        label: ownerGraphLabel,
+        type: 'owner',
+        x: position.x,
+        y: position.y,
+        radius: OWNER_NODE_RADIUS
+      });
+      return;
+    }
 
-      if (nodeKey === '나') {
-        nodes.push({
-          id: 'owner',
-          key: '나',
-          label: ownerGraphLabel,
-          type: 'owner',
-          x: position.x,
-          y: position.y,
-          radius: OWNER_NODE_RADIUS
-        });
-        return;
-      }
-
-      if (byNodeKey.has(nodeKey)) {
-        const agent = byNodeKey.get(nodeKey);
-        nodes.push({
-          id: agent.agentId ?? nodeKey,
-          key: nodeKey,
-          label: agent.agent_info?.name ?? nodeKey,
-          type: 'agent',
-          x: position.x,
-           y: position.y,
-          radius: AGENT_NODE_RADIUS
-        });
-      }
-    });
-  }
+    const agent = agentsByKey.get(key);
+    if (agent) {
+      nodes.push({
+        id: key,
+        key,
+        label: agent.name ?? key,
+        type: 'agent',
+        x: position.x,
+        y: position.y,
+        radius: AGENT_NODE_RADIUS
+      });
+    }
+  });
 
   if (nodes.length === 0) {
     // fallback layout: owner at center, agents arranged radially
-    const agents = Array.from(byNodeKey.values());
+    const agents = team.agents ?? [];
     const nodeCount = Math.min(agents.length, 6);
     const radius = Math.min(GRAPH_WIDTH, GRAPH_HEIGHT) / 2 - GRAPH_PADDING;
 
     nodes.push({
       id: 'owner',
-      key: '나',
+      key: OWNER_NODE,
       label: ownerGraphLabel,
       type: 'owner',
       x: GRAPH_WIDTH / 2,
@@ -136,9 +62,9 @@ const normalizePositions = (team, ownerGraphLabel = 'Me') => {
       const agent = agents[index];
       const angle = (index / Math.max(1, nodeCount)) * Math.PI * 2;
       nodes.push({
-        id: agent.agentId ?? `agent-${index}`,
-        key: agent.node_key ?? `agent-${index}`,
-        label: agent.agent_info?.name ?? agent.node_key ?? `Agent ${index + 1}`,
+        id: agent.key,
+        key: agent.key,
+        label: agent.name ?? `Agent ${index + 1}`,
         type: 'agent',
         x: GRAPH_WIDTH / 2 + radius * Math.cos(angle),
         y: GRAPH_HEIGHT / 2 + radius * Math.sin(angle),
@@ -171,34 +97,11 @@ const normalizePositions = (team, ownerGraphLabel = 'Me') => {
 
 const buildEdges = (team, nodes) => {
   const nodeMap = new Map(nodes.map((node) => [node.key, node]));
-  const { byId } = buildAgentLookups(team);
-  const relationships = safeParseJSON(team.team_info?.relationships, []);
 
-  if (!Array.isArray(relationships) || relationships.length === 0) {
-    return [];
-  }
-
-  return relationships
+  return (team.relationships ?? [])
     .map((relationship) => {
-      let fromKey = relationship.from;
-      let toKey = relationship.to;
-
-      if (fromKey !== '나') {
-        const agent = byId.get(fromKey);
-        fromKey = agent?.node_key;
-      }
-
-      if (toKey !== '나') {
-        const agent = byId.get(toKey);
-        toKey = agent?.node_key;
-      }
-
-      if (!fromKey || !toKey) {
-        return null;
-      }
-
-      const fromNode = nodeMap.get(fromKey === '나' ? '나' : fromKey);
-      const toNode = nodeMap.get(toKey === '나' ? '나' : toKey);
+      const fromNode = nodeMap.get(relationship.from);
+      const toNode = nodeMap.get(relationship.to);
 
       if (!fromNode || !toNode) {
         return null;
@@ -300,54 +203,37 @@ const TeamStructureGraph = ({ team, ownerLabel = 'Me', participantLabel }) => {
   );
 };
 
-export const CrafteamTeamStructure = ({ fadeRef }) => {
-  const participants = useMemo(() => {
-    const participantOrder = new Map();
-    const teamCounts = new Map();
-    const groupedTeams = new Map();
+// One row per participant (P1..Pn in the order they first appear in the data), teams numbered within each row.
+const PARTICIPANT_ROWS = (() => {
+  const rows = new Map();
 
-    structuredTeams.forEach((team) => {
-      const ownerId = team.owner_info?.id ?? team.owner_info?.email ?? `owner-${team.team_id}`;
-
-      if (!participantOrder.has(ownerId)) {
-        participantOrder.set(ownerId, participantOrder.size + 1);
-      }
-
-      const participantIndex = participantOrder.get(ownerId);
-      const nextCount = (teamCounts.get(ownerId) ?? 0) + 1;
-      teamCounts.set(ownerId, nextCount);
-
-      if (!groupedTeams.has(ownerId)) {
-        groupedTeams.set(ownerId, {
-          participantLabel: `P${participantIndex}`,
-          participantIndex,
-          teams: []
-        });
-      }
-
-      groupedTeams.get(ownerId)?.teams.push({
-        team,
-        participantIndex,
-        participantLabel: `P${participantIndex}`,
-        teamSequence: nextCount
+  crafteamTeams.forEach((team) => {
+    if (!rows.has(team.participant)) {
+      rows.set(team.participant, {
+        participantLabel: `P${team.participant}`,
+        participantIndex: team.participant,
+        teams: []
       });
-    });
+    }
 
-    return Array.from(groupedTeams.values()).sort(
-      (a, b) => a.participantIndex - b.participantIndex
-    );
-  }, []);
+    const row = rows.get(team.participant);
+    row.teams.push({ team, teamSequence: row.teams.length + 1 });
+  });
 
+  return Array.from(rows.values()).sort((a, b) => a.participantIndex - b.participantIndex);
+})();
+
+export const CrafteamTeamStructure = ({ fadeRef }) => {
   return (
     <div className="crafteam-team-grid">
-      {participants.map(({ participantLabel, participantIndex, teams }) => (
+      {PARTICIPANT_ROWS.map(({ participantLabel, participantIndex, teams }) => (
         <div className="crafteam-team-row" key={`participant-row-${participantIndex}`}>
           {teams.map(({ team, teamSequence }) => {
-            const stats = calculateActivityStats(team.chat);
+            const stats = team.activity;
 
             return (
               <article
-                key={team.team_id ?? `${participantLabel}-team-${teamSequence}`}
+                key={`${participantLabel}-team-${teamSequence}`}
                 className="crafteam-team-card"
                 ref={fadeRef}
               >
@@ -362,7 +248,7 @@ export const CrafteamTeamStructure = ({ fadeRef }) => {
 
                 <p className="crafteam-team-card__topic">
                   <span className="crafteam-team-card__topic-label">Topic:</span>{' '}
-                  {team.team_info?.topic ?? 'Untitled brief'}
+                  {team.topic ?? 'Untitled brief'}
                 </p>
 
                 <TeamStructureGraph
