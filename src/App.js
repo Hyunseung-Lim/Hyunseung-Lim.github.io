@@ -16,6 +16,7 @@ import { BrownieProject } from './Pages/Projects/Brownie/Brownie';
 import { ElevateProject } from './Pages/Projects/Elevate/Elevate';
 import { StereoHunterProject } from './Pages/Projects/StereoHunter/StereoHunter';
 import { PanoramaProject } from './Pages/Projects/Panorama/Panorama';
+import { MementoProject } from './Pages/Projects/Memento/Memento';
 import { MovieOffRecord } from './Pages/OffRecords/Movie/movie';
 import { WritingOffRecord } from './Pages/OffRecords/Writing/writing';
 import { FashionOffRecord } from './Pages/OffRecords/Fashion/fashion';
@@ -42,6 +43,7 @@ function App() {
             <Route path='/projects/aqua-design' element={<AquaDesignProject/>} />
             <Route path='/projects/panorama' element={<PanoramaProject/>} />
             <Route path='/projects/brownie' element={<BrownieProject/>} />
+            <Route path='/projects/memento' element={<MementoProject/>} />
             <Route path='/publications' element={<Publications/>} />
             <Route path='/off-records/movie' element={<MovieOffRecord />} />
             <Route path='/off-records/writing' element={<WritingOffRecord />} />

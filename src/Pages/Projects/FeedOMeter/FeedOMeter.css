@@ -389,40 +389,6 @@
   margin: 0.5rem 0;
 }
 
-.feedometer-ui {
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: transparent;
-}
-
-.feedometer-ui__frame {
-  width: min(1200px, 96vw);
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.feedometer-ui__fallback {
-  display: none;
-  width: min(1200px, 96vw);
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-.feedometer-ui__note {
-  width: min(1200px, 96vw);
-  margin: 0.75rem auto 0;
-  text-align: center;
-  opacity: 0.8;
-}
-
 .feedometer-ui__topbar {
   display: flex;
   justify-content: flex-start;
@@ -1076,18 +1042,6 @@
 .dark-mode .feedometer-idea-card__button {
   background: transparent;
   border-color: rgba(255, 255, 255, 0.35);
-}@media (max-width: 1199px) {
-  .feedometer-ui__frame {
-    display: none;
-  }
-
-  .feedometer-ui__fallback {
-    display: block;
-  }
-
-  .feedometer-ui__note {
-    display: none;
-  }
 }
 .project-page--feed-o-meter .feedometer-study-subsection {
   text-align: left;

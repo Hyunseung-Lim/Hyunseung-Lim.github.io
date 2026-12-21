@@ -10,29 +10,36 @@ import { SegmentedControl } from '../Components/SegmentedButton/segmentedbutton'
 const MOBILE_BREAKPOINT = 768;
 const getIsMobileViewport = () =>
   typeof window !== 'undefined' ? window.innerWidth <= MOBILE_BREAKPOINT : false;
+// Two rows. The overlap holds CrafTeam on top (centred over both of its columns) and Feed-O-Meter and
+// Memento side by side below; each side keeps its own 2x2 block.
 const DIAGRAM_PLACEMENT = {
   datopia: { column: 2, row: 1 },
   brownie: { column: 3, row: 1 },
   elevate: { column: 2, row: 2 },
   'aqua-design': { column: 3, row: 2 },
-  crafteam: { column: 5, row: 1 },
+  crafteam: { column: 5, row: 1, colSpan: 2 },
   'feed-o-meter': { column: 5, row: 2 },
-  panorama: { column: 7, row: 1 },
-  stereohunter: { column: 8, row: 1 },
-  aqua: { column: 7, row: 2, colSpan: 2 }
+  memento: { column: 6, row: 2 },
+  panorama: { column: 8, row: 1 },
+  stereohunter: { column: 9, row: 1 },
+  aqua: { column: 8, row: 2, colSpan: 2 }
 };
-const DIAGRAM_VIEWBOX = { width: 2400, height: 1200 };
+// Two ellipses with a wide overlap: the lens is wide enough for Feed-O-Meter and Memento side by side,
+// yet narrower than the gap to the inner side columns. The overlay box takes the viewBox's aspect
+// ratio, so the SVG is not letterboxed and the % label positions line up with the ellipses.
+const DIAGRAM_VIEWBOX = { width: 2582, height: 1200 };
 const DIAGRAM_ELLIPSES = {
-  left: { cx: 800, cy: 600, rx: 680, ry: 480 },
-  right: { cx: 1600, cy: 600, rx: 680, ry: 480 }
+  left: { cx: 903, cy: 600, rx: 893, ry: 593 },
+  right: { cx: 1679, cy: 600, rx: 893, ry: 593 }
 };
-const DIAGRAM_LABEL_OFFSET_REM = 1.6;
+// Times --diagram-scale (components.css), like every other length in the diagram.
+const DIAGRAM_LABEL_OFFSET_REM = 2.1;
 const formatPercent = (ratio) => `${(ratio * 100).toFixed(2)}%`;
 const getLabelStyle = (ellipse) => ({
   left: `${((ellipse.cx / DIAGRAM_VIEWBOX.width) * 100).toFixed(2)}%`,
   top: `calc(${formatPercent((ellipse.cy - ellipse.ry) / DIAGRAM_VIEWBOX.height)} - ${
     DIAGRAM_LABEL_OFFSET_REM
-  }rem)`
+  }rem * var(--diagram-scale))`
 });
 
 // List view only: exhibition-type design projects are grouped under one label. Project pages keep their own type.
@@ -144,7 +151,11 @@ export const Projects = () => {
                 {meta && (
                   <p className="project-list-item__meta">
                     {meta}
-                    {project.venue && <span className="project-list-item__venue"> ({project.venue})</span>}
+                    {/* The list wraps the venue in parentheses, so a venue's own note ("CHI 2027 (to appear)")
+                        becomes a comma: "(CHI 2027, to appear)", not nested parentheses. */}
+                    {project.venue && (
+                      <span className="project-list-item__venue"> ({project.venue.replace(/ \((.+)\)$/, ', $1')})</span>
+                    )}
                   </p>
                 )}
                 <h3 className="project-list-item__title">{project.title}</h3>
@@ -312,7 +323,11 @@ export const Projects = () => {
         )}
         <div className={tilesClassName} ref={handleScrollContainerRef} data-layout-mode={layoutMode}>
           {shouldUseDiagramLayout && scrollContainer && (
-            <div className="projects-diagram-overlay" aria-hidden="true">
+            <div
+              className="projects-diagram-overlay"
+              aria-hidden="true"
+              style={{ aspectRatio: `${DIAGRAM_VIEWBOX.width} / ${DIAGRAM_VIEWBOX.height}` }}
+            >
               <svg
                 className="projects-diagram-overlay__svg"
                 viewBox={`0 0 ${DIAGRAM_VIEWBOX.width} ${DIAGRAM_VIEWBOX.height}`}

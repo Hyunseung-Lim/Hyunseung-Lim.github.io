@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useTheme } from '../../../contexts/ThemeContext';
+import { ProjectDemo } from '../../../Components/ProjectPage';
 import './FeedOMeter.css';
 
 const IDEA_TOPIC = 'Services for carbon neutrality';
@@ -260,202 +261,196 @@ const randomizeMenteeAvatar = direction => {
   }, []);
   const menteeAvatarSrc = `${process.env.PUBLIC_URL}/projects/feed-o-meter/students/${menteeAvatarKey.row}${menteeAvatarKey.col}.png`;
   return (
-    <section className="feedometer-ui project-fade-block" ref={fadeRef}>
-      <div className="feedometer-ui__frame project-demo-frame">
-        <header className="feedometer-ui__topbar">
-          <div className="feedometer-ui__brand">
-            <img src={isDark ? assets.logoDark : assets.logo} alt="Feed-O-Meter logotype" loading="lazy" />
-            <div className="feedometer-ui__brand-text">
-              <span>Feed-O-Meter</span>
+    <ProjectDemo
+      className="feedometer-ui"
+      fadeRef={fadeRef}
+      note="This interaction is randomly simulated and not powered by the LLM pipeline."
+      fallbackSrc="/projects/feed-o-meter/ui.png"
+      fallbackAlt="Feed-O-Meter interface preview"
+    >
+      <header className="feedometer-ui__topbar">
+        <div className="feedometer-ui__brand">
+          <img src={isDark ? assets.logoDark : assets.logo} alt="Feed-O-Meter logotype" loading="lazy" />
+          <div className="feedometer-ui__brand-text">
+            <span>Feed-O-Meter</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="feedometer-ui__columns">
+        <section className="feedometer-panel feedometer-panel--idea">
+          <div className="feedometer-idea-header">
+            <div className="feedometer-idea-tabs">
+              <button
+                type="button"
+                className={tab === 'topic' ? 'is-active' : ''}
+                onClick={() => setTab('topic')}
+              >
+                Topic
+              </button>
+              <button
+                type="button"
+                data-tab="goals"
+                className={tab === 'goals' ? 'is-active' : ''}
+                onClick={() => setTab('goals')}
+              >
+                Design Goals
+              </button>
+            </div>
+            <div className="feedometer-idea-description">
+              {tab === 'topic' ? (
+                <p className="feedometer-idea-topic">{IDEA_TOPIC}</p>
+              ) : (
+                <div className="feedometer-idea-goals">
+                  {DESIGN_GOALS.map(goal => (
+                    <div key={goal.label} className="feedometer-idea-goals__item">
+                      <span className="feedometer-idea-goals__label">{goal.label}</span>
+                      <p className="feedometer-idea-goals__description">{goal.description}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
-        </header>
+          <div className="feedometer-idea-card">
+            <div className="feedometer-idea-card__header">
+              <h3>{IDEA_DETAILS.title}</h3>
+              <button type="button" className="feedometer-idea-card__button">
+                Update
+              </button>
+            </div>
+            <div className="feedometer-idea-card__section">
+              <h4>Target Problem</h4>
+              <p>{IDEA_DETAILS.problem}</p>
+            </div>
+            <div className="feedometer-idea-card__section">
+              <h4>Idea</h4>
+              <p>{IDEA_DETAILS.idea}</p>
+            </div>
+          </div>
+        </section>
 
-        <div className="feedometer-ui__columns">
-          <section className="feedometer-panel feedometer-panel--idea">
-            <div className="feedometer-idea-header">
-              <div className="feedometer-idea-tabs">
-                <button
-                  type="button"
-                  className={tab === 'topic' ? 'is-active' : ''}
-                  onClick={() => setTab('topic')}
+        <section className="feedometer-panel feedometer-panel--chat">
+          <div className="feedometer-chat-window" ref={chatWindowRef}>
+            {chatLog.map((message, index) => {
+              return (
+                <div
+                  key={`${message.speaker}-${index}`}
+                  className={`feedometer-chat-bubble ${
+                    message.speaker === 'mentee' ? 'is-mentee' : 'is-mentor'
+                  }`}
                 >
-                  Topic
-                </button>
-                <button
-                  type="button"
-                  data-tab="goals"
-                  className={tab === 'goals' ? 'is-active' : ''}
-                  onClick={() => setTab('goals')}
-                >
-                  Design Goals
-                </button>
-              </div>
-              <div className="feedometer-idea-description">
-                {tab === 'topic' ? (
-                  <p className="feedometer-idea-topic">{IDEA_TOPIC}</p>
-                ) : (
-                  <div className="feedometer-idea-goals">
-                    {DESIGN_GOALS.map(goal => (
-                      <div key={goal.label} className="feedometer-idea-goals__item">
-                        <span className="feedometer-idea-goals__label">{goal.label}</span>
-                        <p className="feedometer-idea-goals__description">{goal.description}</p>
-                      </div>
-                    ))}
+                  <div className="feedometer-chat-bubble__avatar">
+                    <img className="img-cover"
+                      src={message.speaker === 'mentee' ? menteeAvatarSrc : assets.mentor}
+                      alt=""
+                      loading="lazy"
+                    />
                   </div>
-                )}
-              </div>
-            </div>
-            <div className="feedometer-idea-card">
-              <div className="feedometer-idea-card__header">
-                <h3>{IDEA_DETAILS.title}</h3>
-                <button type="button" className="feedometer-idea-card__button">
-                  Update
-                </button>
-              </div>
-              <div className="feedometer-idea-card__section">
-                <h4>Target Problem</h4>
-                <p>{IDEA_DETAILS.problem}</p>
-              </div>
-              <div className="feedometer-idea-card__section">
-                <h4>Idea</h4>
-                <p>{IDEA_DETAILS.idea}</p>
-              </div>
-            </div>
-          </section>
+                  <div className="feedometer-chat-bubble__content">
+                    <div className="feedometer-chat-bubble__speaker">
+                      {message.speaker === 'mentee' ? 'Mentee' : 'You'}
+                    </div>
+                    <div className="feedometer-chat-bubble__body">
+                      <p>{message.content}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="feedometer-chat-input">
+            <textarea
+              ref={chatInputRef}
+              value={chatInput}
+              onChange={event => {
+                setChatInput(event.target.value);
+                adjustTextareaHeight();
+              }}
+              onKeyDown={event => {
+                if (event.key === 'Enter' && !event.shiftKey) {
+                  event.preventDefault();
+                  handleSend();
+                }
+              }}
+              placeholder="Write your feedback here..."
+              rows={1}
+            />
+            <button type="button" className="feedometer-chat-send" aria-label="Send message" onClick={handleSend}>
+              <img src={isDark ? assets.sendDark : assets.send} alt="" loading="lazy" />
+            </button>
+          </div>
+        </section>
 
-          <section className="feedometer-panel feedometer-panel--chat">
-            <div className="feedometer-chat-window" ref={chatWindowRef}>
-              {chatLog.map((message, index) => {
+        <section
+          className={`feedometer-panel feedometer-panel--student${tab === 'goals' ? ' is-condensed' : ''}`}
+        >
+          <div className="feedometer-mentee-card">
+            <h4 className="feedometer-mentee-card__title">Mentee (Alex) Profile</h4>
+            <div className="feedometer-mentee-thought">
+              <p>
+                I need to explore different ways to increase user engagement. Considering additional value or
+                benefits beyond key metrics can increase the appeal of my design.
+              </p>
+            </div>
+            <div className="feedometer-mentee-avatar">
+              <img src={menteeAvatarSrc} alt="Mentee avatar" loading="lazy" />
+            </div>
+            <div className="feedometer-mentee-card__meter">
+              <div className="feedometer-mentee-card__meter-track">
+                <div
+                  className="feedometer-mentee-card__meter-fill"
+                  style={{ width: `${Math.min(meterProgress, 100)}%` }}
+                />
+              </div>
+              <div className="feedometer-mentee-card__level">
+                <strong>Level {menteeLevel}</strong>
+                <span>{menteeExperience} exp points</span>
+              </div>
+            </div>
+          </div>
+          <div className="feedometer-feedback-panel">
+            <h4>User Feedback</h4>
+            <div className="feedometer-gauge-grid">
+              {GAUGE_PAIRS.map((pair, index) => {
+                const angle = (gaugeAngles[index] ?? DEFAULT_GAUGE_ANGLES[index]) - 90;
                 return (
-                  <div
-                    key={`${message.speaker}-${index}`}
-                    className={`feedometer-chat-bubble ${
-                      message.speaker === 'mentee' ? 'is-mentee' : 'is-mentor'
-                    }`}
-                  >
-                    <div className="feedometer-chat-bubble__avatar">
-                      <img className="img-cover"
-                        src={message.speaker === 'mentee' ? menteeAvatarSrc : assets.mentor}
+                  <div key={pair.id} className="feedometer-gauge">
+                    <div className="feedometer-gauge__dial">
+                      <img
+                        src={isDark ? assets.pointerDark : assets.pointer}
                         alt=""
+                        className="feedometer-gauge__needle"
+                        style={{ transform: `rotate(${angle}deg)` }}
                         loading="lazy"
                       />
                     </div>
-                    <div className="feedometer-chat-bubble__content">
-                      <div className="feedometer-chat-bubble__speaker">
-                        {message.speaker === 'mentee' ? 'Mentee' : 'You'}
-                      </div>
-                      <div className="feedometer-chat-bubble__body">
-                        <p>{message.content}</p>
-                      </div>
+                    <div className="feedometer-gauge__labels">
+                      <span>{pair.left}</span>
+                      <span>{pair.right}</span>
                     </div>
                   </div>
                 );
               })}
             </div>
-            <div className="feedometer-chat-input">
-              <textarea
-                ref={chatInputRef}
-                value={chatInput}
-                onChange={event => {
-                  setChatInput(event.target.value);
-                  adjustTextareaHeight();
-                }}
-                onKeyDown={event => {
-                  if (event.key === 'Enter' && !event.shiftKey) {
-                    event.preventDefault();
-                    handleSend();
-                  }
-                }}
-                placeholder="Write your feedback here..."
-                rows={1}
-              />
-              <button type="button" className="feedometer-chat-send" aria-label="Send message" onClick={handleSend}>
-                <img src={isDark ? assets.sendDark : assets.send} alt="" loading="lazy" />
-              </button>
-            </div>
-          </section>
-
-          <section
-            className={`feedometer-panel feedometer-panel--student${tab === 'goals' ? ' is-condensed' : ''}`}
-          >
-            <div className="feedometer-mentee-card">
-              <h4 className="feedometer-mentee-card__title">Mentee (Alex) Profile</h4>
-              <div className="feedometer-mentee-thought">
-                <p>
-                  I need to explore different ways to increase user engagement. Considering additional value or
-                  benefits beyond key metrics can increase the appeal of my design.
-                </p>
-              </div>
-              <div className="feedometer-mentee-avatar">
-                <img src={menteeAvatarSrc} alt="Mentee avatar" loading="lazy" />
-              </div>
-              <div className="feedometer-mentee-card__meter">
-                <div className="feedometer-mentee-card__meter-track">
-                  <div
-                    className="feedometer-mentee-card__meter-fill"
-                    style={{ width: `${Math.min(meterProgress, 100)}%` }}
-                  />
-                </div>
-                <div className="feedometer-mentee-card__level">
-                  <strong>Level {menteeLevel}</strong>
-                  <span>{menteeExperience} exp points</span>
-                </div>
-              </div>
-            </div>
-            <div className="feedometer-feedback-panel">
-              <h4>User Feedback</h4>
-              <div className="feedometer-gauge-grid">
-                {GAUGE_PAIRS.map((pair, index) => {
-                  const angle = (gaugeAngles[index] ?? DEFAULT_GAUGE_ANGLES[index]) - 90;
-                  return (
-                    <div key={pair.id} className="feedometer-gauge">
-                      <div className="feedometer-gauge__dial">
-                        <img
-                          src={isDark ? assets.pointerDark : assets.pointer}
-                          alt=""
-                          className="feedometer-gauge__needle"
-                          style={{ transform: `rotate(${angle}deg)` }}
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="feedometer-gauge__labels">
-                        <span>{pair.left}</span>
-                        <span>{pair.right}</span>
-                      </div>
+            <div className="feedometer-metric-bars">
+              {FEEDBACK_METRICS.map((metric, index) => {
+                const level = metricLevels[index] ?? DEFAULT_METRIC_LEVELS[index];
+                const heightPercent = (level / 7) * 100;
+                return (
+                  <div key={metric.label} className="feedometer-metric-bars__item">
+                    <div className="feedometer-metric-bars__bar">
+                      <span style={{ height: `${heightPercent}%` }} />
                     </div>
-                  );
-                })}
-              </div>
-              <div className="feedometer-metric-bars">
-                {FEEDBACK_METRICS.map((metric, index) => {
-                  const level = metricLevels[index] ?? DEFAULT_METRIC_LEVELS[index];
-                  const heightPercent = (level / 7) * 100;
-                  return (
-                    <div key={metric.label} className="feedometer-metric-bars__item">
-                      <div className="feedometer-metric-bars__bar">
-                        <span style={{ height: `${heightPercent}%` }} />
-                      </div>
-                      <p>{metric.label}</p>
-                    </div>
-                  );
-                })}
-              </div>
+                    <p>{metric.label}</p>
+                  </div>
+                );
+              })}
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
       </div>
-      <p className="feedometer-ui__note project-caption">
-        This interaction is randomly simulated and not powered by the LLM pipeline.
-      </p>
-      <div className="feedometer-ui__fallback">
-        <img className="img-fluid"
-          src={`${process.env.PUBLIC_URL}/projects/feed-o-meter/ui.png`}
-          alt="Feed-O-Meter interface preview"
-          loading="lazy"
-        />
-      </div>
-    </section>
+    </ProjectDemo>
   );
 };
 

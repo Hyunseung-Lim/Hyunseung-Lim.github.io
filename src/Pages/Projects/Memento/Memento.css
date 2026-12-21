@@ -1,0 +1,1124 @@
+/* Memento page. Demo frame / note / fallback layout and the 1200px switch come from .project-demo (project-pages.css).
+   The Memory UI follows Fig2 (Memory Review); every color below is a --mm-* token with a dark value further down. */
+
+.project-page--memento .memento-ui__frame {
+  --mm-surface: #f8fafc;
+  --mm-item-bg: #ffffff;
+  --mm-hover-bg: #f1f5f9;
+  --mm-border: #e2e8f0;
+  --mm-border-soft: #f1f5f9;
+  --mm-text: #0f172a;
+  --mm-text-headline: #020617;
+  --mm-text-label: #1e293b;
+  --mm-text-meta: #475569;
+  --mm-text-2: #334155;
+  --mm-text-3: #64748b;
+  --mm-text-4: #94a3b8;
+  --mm-active-bg: #0f172a;
+  --mm-active-text: #ffffff;
+
+  --mm-pill-slate-bg: #f1f5f9;
+  --mm-pill-slate-border: #cbd5e1;
+  --mm-pill-slate-text: #334155;
+  --mm-pill-sky-bg: #f0f9ff;
+  --mm-pill-sky-border: #bae6fd;
+  --mm-pill-sky-text: #0369a1;
+  --mm-pill-amber-bg: #fffbeb;
+  --mm-pill-amber-border: #fde68a;
+  --mm-pill-amber-text: #92400e;
+  --mm-pill-rose-bg: #fff1f2;
+  --mm-pill-rose-border: #fecdd3;
+  --mm-pill-rose-text: #be123c;
+  --mm-pill-new-bg: #e0e7ff;
+  --mm-pill-new-text: #4338ca;
+  --mm-pill-muted-bg: #f8fafc;
+  --mm-pill-muted-border: #e2e8f0;
+  --mm-pill-muted-text: #94a3b8;
+
+  --mm-card-selected-bg: #f8fafc;
+  --mm-card-selected-border: #94a3b8;
+  --mm-new-card-bg: #eef2ff;
+  --mm-new-card-border: #c7d2fe;
+  --mm-new-card-selected-border: #c7d2fe;
+  --mm-new-card-hover-border: #a5b4fc;
+  --mm-new-field-bg: #fbfcff;
+  --mm-new-field-border: #d7dffe;
+  --mm-inactive-card-bg: #fbfcfd;
+  --mm-field-bg: #ffffff;
+  --mm-semantic-bg: #e7e7fe;
+  --mm-semantic-border: #c4b5fd;
+  --mm-semantic-label: #7c3aed;
+
+  --mm-graph-bg: #ffffff;
+  --mm-grid: #f3f6f9;
+  --mm-edge-cross: #94a3b8;
+  --mm-node-inactive: #cbd5e1;
+  --mm-node-outline: rgba(255, 255, 255, 0.9);
+  --mm-control-bg: rgba(255, 255, 255, 0.92);
+  --mm-hover-card-bg: rgba(255, 255, 255, 0.97);
+  --mm-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --mm-shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+  --mm-scrollbar-thumb: #cbd5e1;
+  --mm-scrollbar-thumb-hover: #94a3b8;
+
+  height: 720px;
+  text-align: left;
+  color: var(--mm-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  /* Font sizes in this UI are Fig2's px values snapped down to the site's rem steps (project-pages.css type
+     hierarchy), e.g. 11.5px -> 0.7rem. */
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.dark-mode .project-page--memento .memento-ui__frame {
+  --mm-surface: #17191d;
+  --mm-item-bg: #1d2026;
+  --mm-hover-bg: #252930;
+  --mm-border: #2d323b;
+  --mm-border-soft: #262a31;
+  --mm-text: #f1f5f9;
+  --mm-text-headline: #f8fafc;
+  --mm-text-label: #e2e8f0;
+  --mm-text-meta: #a3b0c2;
+  --mm-text-2: #cbd5e1;
+  --mm-text-3: #94a3b8;
+  --mm-text-4: #6b7789;
+  --mm-active-bg: #f1f5f9;
+  --mm-active-text: #0f172a;
+
+  --mm-pill-slate-bg: rgba(148, 163, 184, 0.14);
+  --mm-pill-slate-border: rgba(148, 163, 184, 0.32);
+  --mm-pill-slate-text: #cbd5e1;
+  --mm-pill-sky-bg: rgba(56, 189, 248, 0.12);
+  --mm-pill-sky-border: rgba(56, 189, 248, 0.32);
+  --mm-pill-sky-text: #7dd3fc;
+  --mm-pill-amber-bg: rgba(251, 191, 36, 0.1);
+  --mm-pill-amber-border: rgba(251, 191, 36, 0.3);
+  --mm-pill-amber-text: #fcd34d;
+  --mm-pill-rose-bg: rgba(251, 113, 133, 0.12);
+  --mm-pill-rose-border: rgba(251, 113, 133, 0.32);
+  --mm-pill-rose-text: #fda4af;
+  --mm-pill-new-bg: rgba(129, 140, 248, 0.22);
+  --mm-pill-new-text: #c7d2fe;
+  --mm-pill-muted-bg: rgba(148, 163, 184, 0.08);
+  --mm-pill-muted-border: rgba(148, 163, 184, 0.2);
+  --mm-pill-muted-text: #7c8799;
+
+  --mm-card-selected-bg: #20242b;
+  --mm-card-selected-border: #64748b;
+  --mm-new-card-bg: rgba(99, 102, 241, 0.1);
+  --mm-new-card-border: rgba(129, 140, 248, 0.34);
+  --mm-new-card-selected-border: rgba(129, 140, 248, 0.34);
+  --mm-new-card-hover-border: rgba(129, 140, 248, 0.62);
+  --mm-new-field-bg: rgba(99, 102, 241, 0.06);
+  --mm-new-field-border: rgba(129, 140, 248, 0.24);
+  --mm-inactive-card-bg: #191b20;
+  --mm-field-bg: #16181c;
+  --mm-semantic-bg: rgba(129, 120, 246, 0.16);
+  --mm-semantic-border: rgba(167, 139, 250, 0.4);
+  --mm-semantic-label: #c4b5fd;
+
+  --mm-graph-bg: #121212;
+  --mm-grid: #23272e;
+  --mm-edge-cross: #64748b;
+  --mm-node-inactive: #4b5563;
+  --mm-node-outline: #121212;
+  --mm-control-bg: rgba(29, 32, 38, 0.94);
+  --mm-hover-card-bg: rgba(29, 32, 38, 0.97);
+  --mm-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --mm-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.5);
+  --mm-scrollbar-thumb: #3f4652;
+  --mm-scrollbar-thumb-hover: #5b6473;
+}
+
+/* Zero-specificity resets, so every component rule below wins without. */
+:where(.memento-ui__frame) p {
+  margin: 0;
+}
+
+:where(.memento-ui__frame) button {
+  font: inherit;
+  color: inherit;
+}
+
+.memento-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.memento-ui__status {
+  margin: auto;
+  color: var(--mm-text-3);
+  font-size: 0.75rem;
+}
+
+/* ---------------------------------------------------------------- header */
+.memento-ui__header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 56px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--mm-border);
+}
+
+.memento-ui__heading {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.memento-ui__title {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--mm-text);
+}
+
+.memento-ui__subtitle {
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mm-text-3);
+  font-size: 0.65rem;
+  line-height: 1.35;
+}
+
+.memento-ui__sessions {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 0 3px;
+  border: 1px solid var(--mm-border);
+  border-radius: 999px;
+  background: var(--mm-item-bg);
+}
+
+.memento-ui__sessions-label {
+  padding: 0 6px 0 8px;
+  color: var(--mm-text-4);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.memento-ui__session {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mm-text-3);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.memento-ui__session:hover {
+  background: var(--mm-hover-bg);
+  color: var(--mm-text);
+}
+
+.memento-ui__session.is-active {
+  background: var(--mm-active-bg);
+  color: var(--mm-active-text);
+}
+
+.memento-ui__session:focus-visible {
+  outline: 2px solid var(--mm-new-card-hover-border);
+  outline-offset: 1px;
+}
+
+/* Onboarding, the first review, is a pill right before Session 1. */
+.memento-ui__session--onboarding {
+  width: auto;
+  padding: 0 10px;
+  border-radius: 999px;
+}
+
+/* ------------------------------------------------------------------ body */
+.memento-ui__body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+
+.memento-ui__workspace {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  border: 1px solid var(--mm-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--mm-graph-bg);
+}
+
+.memento-eyebrow {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mm-text-4);
+}
+
+.memento-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.memento-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.memento-pill--new {
+  padding: 0 6px;
+  border-color: transparent;
+  background: var(--mm-pill-new-bg);
+  color: var(--mm-pill-new-text);
+  font-size: 0.55rem;
+  font-weight: 700;
+}
+
+.memento-pill--slate {
+  border-color: var(--mm-pill-slate-border);
+  background: var(--mm-pill-slate-bg);
+  color: var(--mm-pill-slate-text);
+}
+
+.memento-pill--sky {
+  border-color: var(--mm-pill-sky-border);
+  background: var(--mm-pill-sky-bg);
+  color: var(--mm-pill-sky-text);
+}
+
+.memento-pill--amber {
+  border-color: var(--mm-pill-amber-border);
+  background: var(--mm-pill-amber-bg);
+  color: var(--mm-pill-amber-text);
+}
+
+.memento-pill--rose {
+  border-color: var(--mm-pill-rose-border);
+  background: var(--mm-pill-rose-bg);
+  color: var(--mm-pill-rose-text);
+}
+
+.memento-pill--muted {
+  border-color: var(--mm-pill-muted-border);
+  background: var(--mm-pill-muted-bg);
+  color: var(--mm-pill-muted-text);
+}
+
+.memento-count-pill {
+  flex-shrink: 0;
+  min-width: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--mm-pill-slate-bg);
+  color: var(--mm-text-3);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.memento-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mm-text-3);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.memento-icon-button:hover:not(:disabled) {
+  background: var(--mm-hover-bg);
+  color: var(--mm-text);
+}
+
+.memento-icon-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------- cluster list */
+.memento-clusters {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--mm-border);
+  border-radius: 14px;
+  background: var(--mm-surface);
+}
+
+.memento-clusters__head {
+  flex-shrink: 0;
+  padding: 2px 2px 0;
+}
+
+.memento-clusters__count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--mm-text-3);
+}
+
+.memento-clusters__stats {
+  margin-top: 1px;
+  font-size: 0.65rem;
+  color: var(--mm-text-4);
+}
+
+.memento-clusters__list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-right: -4px;
+  padding-right: 4px;
+}
+
+.memento-cluster {
+  flex-shrink: 0;
+  display: flex;
+  min-height: 50px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--mm-border);
+  border-radius: 8px;
+  background: var(--mm-item-bg);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.memento-cluster:hover {
+  border-color: var(--mm-card-selected-border);
+}
+
+.memento-cluster.is-selected {
+  box-shadow: var(--mm-shadow);
+}
+
+.memento-cluster__count {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.memento-cluster__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+}
+
+.memento-cluster__label {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--mm-text-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.memento-inactive-row {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  border: 1px solid var(--mm-border);
+  border-radius: 8px;
+  background: var(--mm-surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.memento-inactive-row.is-selected {
+  border-color: var(--mm-card-selected-border);
+  background: var(--mm-hover-bg);
+}
+
+.memento-inactive-row__select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 4px 0 8px;
+  border: 0;
+  border-radius: 8px 0 0 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.memento-inactive-row__dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--mm-node-inactive);
+}
+
+.memento-inactive-row__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mm-text-2);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.memento-inactive-row .memento-count-pill {
+  padding: 0 5px;
+  color: var(--mm-text-4);
+}
+
+.memento-inactive-row .memento-icon-button {
+  margin-right: 2px;
+}
+
+/* ---------------------------------------------------------- detail panel */
+.memento-detail {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--mm-border);
+  background: var(--mm-item-bg);
+}
+
+.memento-detail__head {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--mm-border);
+}
+
+.memento-detail__title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.memento-detail__title {
+  min-width: 0;
+  color: var(--mm-text);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.memento-detail__title-row .memento-count-pill {
+  margin-top: 1px;
+  color: var(--mm-text-meta);
+}
+
+.memento-detail__summary {
+  color: var(--mm-text-3);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.memento-detail__related {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.memento-detail__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The two scrolling lists get a thin scrollbar on a transparent track, tinted per theme (the browser default kept a
+   white track in dark mode). Chrome and Firefox read scrollbar-color, and Chrome then ignores ::-webkit-scrollbar;
+   Safari, without scrollbar-color, draws the ::-webkit-scrollbar version. */
+@supports (scrollbar-color: auto) {
+  .memento-clusters__list,
+  .memento-detail__body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mm-scrollbar-thumb) transparent;
+  }
+}
+
+.memento-clusters__list::-webkit-scrollbar,
+.memento-detail__body::-webkit-scrollbar {
+  width: 10px;
+}
+
+.memento-clusters__list::-webkit-scrollbar-track,
+.memento-detail__body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.memento-clusters__list::-webkit-scrollbar-thumb,
+.memento-detail__body::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--mm-scrollbar-thumb) padding-box;
+}
+
+.memento-clusters__list::-webkit-scrollbar-thumb:hover,
+.memento-detail__body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--mm-scrollbar-thumb-hover);
+}
+
+.memento-detail__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.memento-detail__empty {
+  padding: 22px 12px;
+  border: 1px dashed var(--mm-border);
+  border-radius: 8px;
+  color: var(--mm-text-4);
+  text-align: center;
+}
+
+/* memory card (also used inside the graph hover card) */
+.memento-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 11px;
+  border: 1px solid var(--mm-border);
+  border-radius: 10px;
+  background: var(--mm-item-bg);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.memento-card:hover {
+  border-color: var(--mm-card-selected-border);
+}
+
+.memento-card:focus-visible {
+  box-shadow: 0 0 0 2px var(--mm-new-card-hover-border);
+}
+
+.memento-card--new {
+  border-color: var(--mm-new-card-border);
+  background: var(--mm-new-card-bg);
+}
+
+.memento-card--new.is-selected {
+  border-color: var(--mm-new-card-selected-border);
+}
+
+.memento-card--new:hover {
+  border-color: var(--mm-new-card-hover-border);
+}
+
+.memento-card--inactive {
+  background: var(--mm-inactive-card-bg);
+}
+
+.memento-card.is-selected {
+  cursor: default;
+  box-shadow: var(--mm-shadow);
+}
+
+.memento-card--default.is-selected {
+  border-color: var(--mm-card-selected-border);
+  background: var(--mm-card-selected-bg);
+}
+
+.memento-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 18px;
+}
+
+.memento-card__origin {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.memento-card__mission {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mm-text-meta);
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+.memento-card__toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--mm-border);
+  border-radius: 7px;
+  background: var(--mm-item-bg);
+  color: var(--mm-text-2);
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--mm-shadow);
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.memento-card__toggle.is-deactivate:hover {
+  border-color: var(--mm-pill-rose-border);
+  background: var(--mm-pill-rose-bg);
+  color: var(--mm-pill-rose-text);
+}
+
+.memento-card__toggle:not(.is-deactivate):hover {
+  border-color: var(--mm-card-selected-border);
+  background: var(--mm-hover-bg);
+}
+
+.memento-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.memento-card__retention {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--mm-text-4);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.memento-card__reason {
+  color: var(--mm-text-4);
+  font-size: 0.65rem;
+  line-height: 1.4;
+}
+
+.memento-card__headline {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--mm-text-headline);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.memento-card.is-selected .memento-card__headline {
+  display: block;
+  font-weight: 600;
+}
+
+.memento-card--inactive .memento-card__headline {
+  color: var(--mm-text-3);
+}
+
+.memento-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 1px;
+  cursor: text;
+  user-select: text;
+}
+
+.memento-field {
+  padding: 7px 10px 8px;
+  border: 1px solid var(--mm-border);
+  border-radius: 8px;
+  background: var(--mm-field-bg);
+}
+
+.memento-field--semantic {
+  border-color: var(--mm-semantic-border);
+  background: var(--mm-semantic-bg);
+}
+
+.memento-card--new .memento-field:not(.memento-field--semantic) {
+  border-color: var(--mm-new-field-border);
+  background: var(--mm-new-field-bg);
+}
+
+.memento-field__label {
+  margin-bottom: 3px;
+  color: var(--mm-text-3);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.memento-field--semantic .memento-field__label {
+  color: var(--mm-semantic-label);
+}
+
+.memento-field p:not(.memento-field__label) {
+  color: var(--mm-text);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.memento-card__more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mm-text-4);
+  font-size: 0.65rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.memento-card__more:hover {
+  color: var(--mm-text-2);
+}
+
+/* ----------------------------------------------------------------- graph */
+.memento-graph {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--mm-graph-bg);
+}
+
+.memento-graph__canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.memento-graph__canvas.is-pointing {
+  cursor: pointer;
+}
+
+.memento-graph__canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.memento-graph__grid line {
+  stroke: var(--mm-grid);
+  stroke-width: 1.35;
+  stroke-dasharray: 1.35 4;
+}
+
+.memento-graph__edge--cross {
+  stroke: var(--mm-edge-cross);
+}
+
+.memento-graph__node.is-inactive {
+  fill: var(--mm-node-inactive);
+}
+
+.memento-graph__node.is-new {
+  stroke: var(--mm-node-outline);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.memento-graph__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mm-text-4);
+  font-size: 0.7rem;
+}
+
+.memento-graph__zoom {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--mm-border-soft);
+  border-radius: 999px;
+  background: var(--mm-control-bg);
+  box-shadow: var(--mm-shadow);
+}
+
+.memento-graph__zoom .memento-icon-button {
+  width: 26px;
+  height: 26px;
+}
+
+.memento-graph__zoom-value {
+  min-width: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--mm-text-4);
+  font-size: 0.65rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.memento-graph__zoom-value:hover {
+  color: var(--mm-text-2);
+}
+
+.memento-graph__legend {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 5px 12px;
+  border: 1px solid var(--mm-border-soft);
+  border-radius: 999px;
+  background: var(--mm-control-bg);
+  box-shadow: var(--mm-shadow);
+  color: var(--mm-text-3);
+  font-size: 0.65rem;
+  pointer-events: none;
+}
+
+.memento-graph__legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.memento-graph__legend-mark {
+  color: var(--mm-text-3);
+  font-size: 0.65rem;
+}
+
+.memento-graph__hover {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 11px;
+  border: 1px solid var(--mm-border);
+  border-radius: 10px;
+  background: var(--mm-hover-card-bg);
+  box-shadow: var(--mm-shadow-lg);
+  pointer-events: none;
+}
+
+.memento-graph__hover.is-new {
+  border-color: var(--mm-new-card-border);
+}
+
+.memento-graph__hover-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--mm-text-headline);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+/* -------------------------------------------------------------- figures */
+/* System Overview / Study Procedure: figure, then the section text, like Feed-O-Meter's study figure. Figures keep the
+   text column's width; the wide one (System Overview) breaks out to the demo frame's width, min(1200px, 96vw), so its
+   small labels stay legible. No captions: the panel names are in the figures. */
+.project-page--memento .memento-figure {
+  width: 100%;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.project-page--memento .memento-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-page--memento .memento-figure--wide img {
+  width: min(1200px, 96vw);
+  max-width: none;
+  flex-shrink: 0;
+}
+
+.project-page--memento .memento-figure-description {
+  margin: 0.85rem auto 0;
+}
+
+.project-page--memento .memento-study-subsection {
+  text-align: left;
+}
+
+/* -------------------------------------------------------------- findings */
+/* The two findings tables match Feed-O-Meter's categorization table: bold group cells spanning their rows, italic
+   types, counts on a second line, a left-aligned caption, and only the label columns below 480px. */
+.project-page--memento .memento-findings-subsection {
+  text-align: left;
+  margin-bottom: 3rem;
+}
+
+.project-page--memento .memento-findings-subsection:last-child {
+  margin-bottom: 0;
+}
+
+.project-page--memento .memento-table-wrapper {
+  margin: 0.85rem auto 0;
+}
+
+.project-page--memento .memento-table th {
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.project-page--memento .memento-table__group,
+.project-page--memento .memento-table__type {
+  font-weight: 600;
+}
+
+.project-page--memento .memento-table__type {
+  font-style: italic;
+}
+
+.project-page--memento .memento-table__count {
+  display: inline-block;
+  font-size: 0.8em;
+  color: var(--text-secondary, #5a5e70);
+}
+
+.project-page--memento .memento-table__description {
+  color: var(--text-primary, #1f1f1f);
+}
+
+.project-page--memento .memento-table__example {
+  color: var(--text-secondary, #4a4f62);
+}
+
+.project-page--memento .memento-table__quote {
+  display: block;
+}
+
+.project-page--memento .memento-table__quote + .memento-table__quote {
+  margin-top: 0.4em;
+}
+
+.project-page--memento .memento-table--types .memento-table__group {
+  width: 13%;
+}
+
+.project-page--memento .memento-table--types .memento-table__type {
+  width: 16%;
+}
+
+.project-page--memento .memento-table--types .memento-table__description {
+  width: 29%;
+}
+
+.project-page--memento .memento-table--types .memento-table__example {
+  width: 42%;
+}
+
+.project-page--memento .memento-table--mismatches .memento-table__group {
+  width: 16%;
+}
+
+.project-page--memento .memento-table--mismatches .memento-table__type {
+  width: 26%;
+}
+
+.project-page--memento .memento-table-caption {
+  text-align: left;
+}
+
+@media (max-width: 480px) {
+  .project-page--memento .memento-table__description-heading,
+  .project-page--memento .memento-table__description,
+  .project-page--memento .memento-table__example-heading,
+  .project-page--memento .memento-table__example,
+  .project-page--memento .memento-table-caption {
+    display: none;
+  }
+
+  .project-page--memento .memento-table .memento-table__group {
+    width: 40%;
+  }
+
+  .project-page--memento .memento-table .memento-table__type {
+    width: 60%;
+  }
+}

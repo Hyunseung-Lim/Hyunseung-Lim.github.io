@@ -26,6 +26,12 @@ FIGURES = {
     # Elevate: application/hardware tiles (1125x600 sources shown ≤ ~400px wide) and hardware detail strips (full 824px width)
     **{f'elevate/{n}': 1125 for n in ('app1', 'app2', 'app3', 'app4', 'hard1', 'hard2', 'hard3', 'hard4')},
     **{f'elevate/{n}_detail': 1600 for n in ('hard1', 'hard2', 'hard3', 'hard4')},
+    # Memento: Memory Review screenshot (Fig2), the <ProjectDemo> fallback shown below 1200px (box ≤ ~1135px wide)
+    'memento/ui': 1900,
+    # Memento: System Overview / Study Procedure, rendered from the paper's SVGs (the _dark ones recolored to the
+    # Memory UI's dark tokens). The overview breaks out to min(1200px, 96vw); the study procedure keeps the 760px column.
+    **{f'memento/overview{v}': 2400 for v in ('', '_dark')},
+    **{f'memento/study_procedure{v}': 2280 for v in ('', '_dark')},
 }
 
 

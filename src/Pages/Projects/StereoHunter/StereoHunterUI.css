@@ -44,25 +44,11 @@
 }
 
 .project-page--stereohunter .stereohunter-ui {
-  width: 100%;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 0.92rem;
+  font-size: 0.875rem;
 }
 
 .project-page--stereohunter .stereohunter-ui__frame {
-  width: min(1200px, 96vw);
   height: 640px;
-  display: flex;
-  flex-direction: column;
-}
-
-.stereohunter-ui__fallback {
-  display: none;
-  width: min(1200px, 96vw);
-  padding: 0 0.5rem;
 }
 
 .project-page--stereohunter .stereohunter-ui__frame.is-question-mode {
@@ -632,19 +618,6 @@
   border-radius: var(--radius-pill);
 }
 
-@media (max-width: 1199px) {
-  .project-page--stereohunter .stereohunter-ui__frame {
-    display: none;
-  }
-
-  .stereohunter-ui__fallback {
-    display: block;
-  }
-
-  .stereohunter-ui__note {
-    display: none;
-  }
-}
 .stereohunter-vocabulary__icon {
   width: 14px;
   height: 14px;
@@ -833,14 +806,6 @@
 
 .stereohunter-history__dialogue > p {
   margin: 0;
-}
-
-.stereohunter-ui__note {
-  width: 100%;
-  max-width: min(1200px, 96vw);
-  margin: 0.75rem auto 0;
-  padding: 0 1rem;
-  text-align: center;
 }
 
 @media (max-width: 992px) {

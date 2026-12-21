@@ -96,12 +96,53 @@
   border: 0;
 }
 
-/* Embedded system demo (Feed-O-Meter / StereoHunter / CrafTeam UI). Colors come from theme vars, so no dark-mode override. */
+/* Embedded system demo (Feed-O-Meter / StereoHunter / Memento / CrafTeam UI). Colors come from theme vars, so no dark-mode override. */
 .project-page .project-demo-frame {
   border-radius: var(--radius-frame);
   border: 1px solid var(--border-secondary);
   background: var(--bg-primary);
   overflow: hidden;
+}
+
+/* <ProjectDemo>: the frame breaks out of the text column to min(1200px, 96vw), centered by the flex column.
+   Below 1200px the live frame and its note give way to a static fallback image.
+   Page CSS may size the frame (height) but must not set display on these parts. */
+.project-page .project-demo {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.project-page .project-demo__frame {
+  width: min(1200px, 96vw);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-page .project-demo__note {
+  width: 100%;
+  text-align: center;
+}
+
+.project-page .project-demo__fallback {
+  display: none;
+  width: min(1200px, 96vw);
+  flex-shrink: 0;
+  padding: 0 0.5rem;
+}
+
+@media (max-width: 1199px) {
+  .project-page .project-demo__frame,
+  .project-page .project-demo__note {
+    display: none;
+  }
+
+  .project-page .project-demo__fallback {
+    display: block;
+  }
 }
 
 /* Rounded image figure */
@@ -163,6 +204,12 @@
 
 .project-page .project-table tbody tr:last-child td,
 .project-page .project-table tbody tr:last-child th {
+  border-bottom: 1.5px solid var(--table-line-strong);
+}
+
+/* A cell spanning rows into the last row starts in an earlier row; the body's own rule (wider wins when borders
+   collapse) keeps the bottom rule heavy under it too. */
+.project-page .project-table tbody {
   border-bottom: 1.5px solid var(--table-line-strong);
 }
 
@@ -486,14 +533,18 @@
 }
 /* ------------------------------------------------------------------ type hierarchy
    L0  h1.project-title              2.5rem / 700   page title (header)
-   L1  h2.section-title              1.65rem / 600  section
-   L2  h3.section-subtitle           1.35rem / 600  subsection
+   L1  h2.section-title              1.625rem / 600 section
+   L2  h3.section-subtitle           1.3rem / 600   subsection
    L3  h4.section-subtitle--small    1.1rem / 600   minor heading inside a subsection
        .card-title                   1.1rem / 600   title inside a card / panel (same size as L3, separate role)
        .section-label                0.8rem / 600   uppercase eyebrow label (same style as .meta-label)
-   Body .section-text                1rem           paragraphs under any heading
-        .section-text--small         0.9rem         supporting text: figure descriptions, interactive detail, card body
-        .project-caption             0.74rem        figure / table captions, demo notes
+   Body .section-text                0.95rem        paragraphs under any heading (15.2px; .section-list matches)
+        .section-text--small         0.875rem       supporting text: figure descriptions, interactive detail, card body (14px)
+        .project-caption             0.7rem         figure / table captions, demo notes
+   All font sizes are in rem (root 16px) so they follow the browser's default font size setting, and every fixed size
+   on the site (components, UI replicas, the static paper pages) uses one of these steps:
+     0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.875 0.95 1 1.1 1.2 1.3 1.5 1.625 1.8 2 2.5 (rem)
+   A size that falls between two steps takes the smaller one.
    Alignment: L1 centered, L2/L3/card titles left, body left.
    Tags follow the document outline; the class sets the visual level. Pages must not re-declare these sizes. */
 /* Alignment: L1 section titles are centered (inherited from .App); every lower heading level is left-aligned. */

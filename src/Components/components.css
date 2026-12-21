@@ -805,35 +805,59 @@
 }
 
 .project-tiles--diagram {
+    /* One factor sizes the whole diagram. Every length here, the tiles' icon and title, the ellipse
+       overlay and its labels (with the label offset in projects.js) are multiplied by it, so the diagram
+       grows or shrinks without changing its proportions. The px values are the sizes at scale 1. */
+    --diagram-scale: 1.08;
+    --diagram-tile: calc(92px * var(--diagram-scale));
     position: relative;
     display: grid;
+    /* Fixed column widths, gaps and vertical padding keep every tile at a fixed offset from the centre,
+       so the SVG ellipses (sized in projects.js) frame them the same way at any window size.
+       Rows hug the tiles (icon + label). */
     grid-template-columns:
         minmax(0, 1fr)
-        repeat(2, minmax(0, 108px))
-        32px
-        minmax(0, 135px)
-        32px
-        repeat(2, minmax(0, 108px))
+        repeat(2, minmax(0, var(--diagram-tile)))
+        calc(36px * var(--diagram-scale))
+        repeat(2, minmax(0, var(--diagram-tile)))
+        calc(36px * var(--diagram-scale))
+        repeat(2, minmax(0, var(--diagram-tile)))
         minmax(0, 1fr);
     justify-items: center;
-    column-gap: clamp(8px, 1vw, 16px);
-    row-gap: clamp(8px, 1vh, 14px);
-    padding: clamp(32px, 4vh, 56px) clamp(8px, 3vw, 28px);
-    min-height: 320px;
-    grid-auto-rows: minmax(135px, auto);
+    column-gap: calc(10px * var(--diagram-scale));
+    row-gap: calc(20px * var(--diagram-scale));
+    padding: calc(32px * var(--diagram-scale)) 0;
+    grid-auto-rows: auto;
     grid-auto-flow: row;
     width: auto;
-    margin: clamp(60px, 6vh, 80px) auto 0;
+    margin: calc(clamp(66px, 7vh, 86px) * var(--diagram-scale)) auto 0;
     transition: padding var(--layout-transition-speed) var(--layout-transition-easing);
 }
 
+/* At scale 1 the diagram is ~715px of columns inside ~770px-wide ellipses and needs an 840px window,
+   so narrower windows step the scale down until it fits. */
+@media (min-width: 769px) and (max-width: 907px) {
+    .project-tiles--diagram {
+        --diagram-scale: 1;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 839px) {
+    .project-tiles--diagram {
+        --diagram-scale: 0.85;
+    }
+}
+
+/* Height follows the diagram; width comes from the viewBox aspect ratio set inline in projects.js
+   (~770px wide at scale 1). The box bleeds 26px above and 38px below (at scale 1), so the ellipses sit
+   6px below the tiles' centre: that keeps the lens wide enough at the lower row's labels and evens out
+   the space above and below the tiles. */
 .projects-diagram-overlay {
     position: absolute;
     left: 50%;
-    width: 120%;
-    margin-left: -60%;
-    top: -60px;
-    height: calc(100% + 120px);
+    transform: translateX(-50%);
+    top: calc(-26px * var(--diagram-scale));
+    height: calc(100% + 64px * var(--diagram-scale));
     overflow: visible;
     pointer-events: none;
     z-index: 0;
@@ -848,7 +872,9 @@
 
 .projects-diagram-ellipse {
     fill: none;
-    stroke-width: 1.4;
+    /* Screen-pixel width, independent of the viewBox scale (≈ the original 1.4 units at 0.385px/unit). */
+    vector-effect: non-scaling-stroke;
+    stroke-width: 0.55px;
     stroke: color-mix(in srgb, var(--border-primary) 80%, #000000 20%);
 }
 
@@ -870,7 +896,7 @@
     font-weight: 600;
     color: var(--text-primary);
     background-color: var(--background-primary);
-    padding: 0.2rem 0.85rem;
+    padding: calc(0.2rem * var(--diagram-scale)) calc(0.85rem * var(--diagram-scale));
     border-radius: 999px;
 }
 
@@ -995,13 +1021,14 @@
 }
 
 .project-tile--diagram .project-tile__image-container {
-    width: 104px;
-    height: 104px;
+    width: var(--diagram-tile);
+    height: var(--diagram-tile);
 }
 
 .project-tile--diagram .project-tile__title {
-    font-size: 0.82rem;
-    margin-top: 6px;
+    white-space: nowrap;
+    font-size: calc(0.8rem * var(--diagram-scale));
+    margin-top: calc(-4px * var(--diagram-scale));   /* the icon art already has empty space below it inside its box */
 }
 
 /* Starts flush with .page's top padding so the filter toggles sit at the same height as the Projects layout toggle. */

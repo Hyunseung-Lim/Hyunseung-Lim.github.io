@@ -21,7 +21,7 @@
  *   banner.webp / banner_mobile.webp                                   page header banner (≤2560 / ≤1440 px wide)
  *   badge.png|svg / badge_dark.png                                     venue or award badge
  *   logo.png / logo_dark.png                                           project logo (title row, in-page UI)
- *   ui.png                                                             interface screenshot
+ *   ui.png | ui.webp                                                   interface screenshot (<ProjectDemo> fallback below 1200px)
  *   overview.png / overview_dark.png                                   overview figure
  *   Style: snake_case, no slug prefix, suffix order <name>[_hover][_mobile][_dark];
  *   numbered sequences live in a folder with bare numbers (screen/1.png, students/11.png).
@@ -237,6 +237,27 @@ export const PROJECTS = {
       { type: 'github', href: 'https://github.com/LGAI-Research/PANORAMA' },
       { type: 'dataset', href: 'https://huggingface.co/datasets/LG-AI-Research/PANORAMA' }
     ]
+  },
+  memento: {
+    id: 'memento',
+    venue: 'CHI 2027 (to appear)',
+    thumbnail: '/projects/memento/thumbnail.webp',
+    title: 'Memento',
+    subtitle: 'Exploring user expectations of agent memory in design collaboration across sessions',
+    period: '2026.02-2027.05',
+    projectType: 'Research',
+    icon: '/projects/memento/icon.png',
+    hoverIcon: '/projects/memento/icon_hover.gif',
+    iconDark: '/projects/memento/icon_dark.png',
+    hoverIconDark: '/projects/memento/icon_hover_dark.gif',
+    href: '/projects/memento',
+    external: false,
+    badge: {
+      src: '/projects/memento/badge.png',
+      srcDark: '/projects/memento/badge_dark.png',
+      alt: 'CHI 2027'
+    },
+    links: [{ type: 'github', href: 'https://github.com/Hyunseung-Lim/Memento' }]
   }
 };
 
