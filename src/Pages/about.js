@@ -57,7 +57,8 @@ export const About = () => {
         linksLabel: 'Selected Projects',
         links: [
           { label: 'Feed-O-Meter', href: '/projects/feed-o-meter' },
-          { label: 'CrafTeam', href: '/projects/crafteam' }
+          { label: 'CrafTeam', href: '/projects/crafteam' },
+          { label: 'Memento', href: '/projects/memento' }
         ]
       },
       {
