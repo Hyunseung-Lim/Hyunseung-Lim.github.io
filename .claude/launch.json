@@ -14,11 +14,8 @@
       "name": "build-static",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "-m",
-        "http.server",
-        "5050",
-        "--directory",
-        "build"
+        "scripts/serve_build.py",
+        "5050"
       ],
       "port": 5050
     }
