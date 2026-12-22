@@ -6,13 +6,31 @@ import { useFadeInAnimation } from '../../../hooks/useFadeInAnimation';
 import { useProjectPageFrame } from '../../../hooks/useProjectPageFrame';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { PROJECTS } from '../../../Data/projectsMeta';
-import { ProjectHeader, ProjectBanner, ProjectDivider, collectProjectAssets } from '../../../Components/ProjectPage';
+import {
+  ProjectHeader,
+  ProjectBanner,
+  ProjectDivider,
+  ProjectBibtexSection,
+  collectProjectAssets
+} from '../../../Components/ProjectPage';
 import { assetUrl } from '../../../Components/ProjectPage/assetUrl';
 import { MementoUI, MEMENTO_UI_ASSET_PATHS } from './MementoUI';
 import { MementoFindings } from './MementoFindings';
 import './Memento.css';
 
 const projectData = PROJECTS.memento;
+
+// arXiv BibTeX until the CHI 2027 proceedings are out (then the ACM DL export). public/bib/hyunseung_chi_2027.bib
+// holds the same entry plus the abstract, which the Scholar landing page reads.
+const BIBTEX = `@misc{lim2026remembermelikethat,
+      title={Remember Me, But Not Like That: Exploring User Expectations of Agent Memory in Design Collaboration Across Sessions},
+      author={Hyunseung Lim and Sunmyeong Lee and Kihoon Son and Taewan Kim and Hwajung Hong},
+      year={2026},
+      eprint={2612.31810},
+      archivePrefix={arXiv},
+      primaryClass={cs.HC},
+      url={https://arxiv.org/abs/2612.31810},
+}`;
 
 // Paper figures (scripts/make_figures.py): the light SVG export and a dark recolor on the Memory UI's dark tokens.
 // width/height are the SVG's own size, so the box keeps its aspect ratio before the image loads.
@@ -128,6 +146,7 @@ export const MementoProject = () => {
             </section>
             <ProjectDivider fadeRef={fadeInRef} />
             <MementoFindings fadeRef={fadeInRef} />
+            <ProjectBibtexSection fadeRef={fadeInRef} text={BIBTEX} />
           </main>
         </div>
 

@@ -257,7 +257,11 @@ export const PROJECTS = {
       srcDark: '/projects/memento/badge_dark.png',
       alt: 'CHI 2027'
     },
-    links: [{ type: 'github', href: 'https://github.com/Hyunseung-Lim/Memento' }]
+    // arXiv until the CHI 2027 proceedings are out; then the ACM DL link with publisher: 'acm'.
+    links: [
+      { type: 'paper', href: 'https://arxiv.org/abs/2612.31810' },
+      { type: 'github', href: 'https://github.com/Hyunseung-Lim/Memento' }
+    ]
   }
 };
 
