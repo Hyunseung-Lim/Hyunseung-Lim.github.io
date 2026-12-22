@@ -238,6 +238,13 @@ export const Publications = (props) => {
                                                 </div>
                                                 <div ref={fadeInRef} className="venue-links">
                                                     <span className="venue-text">{publication.venue}</span>
+                                                    {/* Plain text after the venue, desktop only: "Special Issue on AI-Generated Personas" (the title up to its colon;
+                                                        the full title is the tooltip). */}
+                                                    {publication.specialIssue && !isMobile && (
+                                                        <span className="special-issue" title={`Special Issue: ${publication.specialIssue}`}>
+                                                            Special Issue on {publication.specialIssue.split(':')[0]}
+                                                        </span>
+                                                    )}
                                                     {publication.award && (
                                                         <span className="award">{publication.award}</span>
                                                     )}

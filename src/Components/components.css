@@ -1144,6 +1144,13 @@
     margin-right: 0.1rem;
 }
 
+/* Special issue, run in after the venue with no separator ("IJHCS Special Issue on …"): the venue's color in
+   regular weight, so the bold venue name still stands out. Desktop only (publications.js). */
+.publication .venue-links > .special-issue {
+    font-weight: 400;
+    white-space: nowrap;
+}
+
 .publication .venue-links > .award {
     font-weight: 600;
     color: #000;
