@@ -9,6 +9,9 @@ import './pages.css';
 
 const MAIN_PAGE_GATE_ASSETS = BANNER_IMAGES.slice(0, 2);
 
+// "Copenhagen, Denmark, 2024": the caption under the photo and the image alt text.
+const tripCaption = (event) => `${event.location}, ${event.year}`;
+
 export const MainPage = () => {
   useEffect(() => {
     const setAppHeight = () => {
@@ -51,14 +54,13 @@ export const MainPage = () => {
                   key={index}
                   style={{ width: `${100 / extendedImages.length}%` }}
                 >
-                  <img className="img-cover" src={src} alt={event ? `${event.title}, ${event.location}` : 'Slide'} />
+                  <img className="img-cover" src={src} alt={event ? tripCaption(event) : 'Slide'} />
                 </div>
               ))}
             </div>
           </div>
           <div className="banner-text">
-            <div ref={fadeInRef}>{currentEvent?.title}</div>
-            <div ref={fadeInRef}>{currentEvent?.location}</div>
+            <div ref={fadeInRef}>{tripCaption(currentEvent)}</div>
           </div>
         </div>
 
