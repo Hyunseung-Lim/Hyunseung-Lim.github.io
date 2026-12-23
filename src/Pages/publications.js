@@ -9,8 +9,8 @@ import { Footer } from '../Components/Footer/footer';
 import publicationData from '../Data/publications.json';
 import personLinks from '../Data/personLinks.json';
 
-// Field values exposed as their own toggle on mobile; "Others" is everything else.
-const MOBILE_FIELD_VALUES = ['hai', 'creativity'];
+// Fields: "hci" (HCI/HAI) and "ai" (AI/ML/NLP) follow the venue's community (CHI, IJHCS, DIS… vs NeurIPS, EMNLP,
+// ACL…; a workshop follows its host conference); the rest are topics. Mobile shows the first three toggles only.
 
 const isArxivLink = (href) => /(^|\/\/|\.)arxiv\.org(\/|$)/i.test(href);
 
@@ -24,15 +24,15 @@ export const Publications = (props) => {
     const fieldControlRef = useRef();
     const typeControlRef = useRef();
     const allRef1 = useRef();
-    const haiRef1 = useRef();
-    const othersRef1 = useRef();
+    const hciRef1 = useRef();
+    const aiRef1 = useRef();
     const creativityRefMobile = useRef();
     const allRef2 = useRef();
-    const haiRef2 = useRef();
+    const hciRef2 = useRef();
+    const aiRef2 = useRef();
     const creativityRef = useRef();
     const learningRef = useRef();
     const ethicsRef = useRef();
-    const othersRef2 = useRef();
     const allRef3 = useRef();
     const firstAuthorRef1 = useRef();
     const fullPaperRef = useRef();
@@ -148,14 +148,7 @@ export const Publications = (props) => {
         let filteredData = publicationData.filter(pub => pub.title && pub.year > 0);
 
         if (fieldValue !== "all") {
-            filteredData = filteredData.filter(pub => {
-                if (!pub.field) return false;
-                // Mobile "Others": everything outside the HAI / Creativity toggles
-                if (fieldValue === "others_field") {
-                    return MOBILE_FIELD_VALUES.every(field => !pub.field.includes(field));
-                }
-                return pub.field.includes(fieldValue);
-            });
+            filteredData = filteredData.filter(pub => pub.field && pub.field.includes(fieldValue));
         }
 
         if (typeValue !== "all") {
@@ -193,16 +186,16 @@ export const Publications = (props) => {
                             controlRef={fieldControlRef}
                             segments={isMobile ? [
                                 {label: "All", value: "all", ref: allRef1},
-                                {label: "HAI", value: "hai", ref: haiRef1},
-                                {label: "Creativity", value: "creativity", ref: creativityRefMobile},
-                                {label: "Others", value: "others_field", ref: othersRef1}
+                                {label: "HCI/HAI", value: "hci", ref: hciRef1},
+                                {label: "AI/ML/NLP", value: "ai", ref: aiRef1},
+                                {label: "Creativity", value: "creativity", ref: creativityRefMobile}
                             ] : [
                                 {label: "All", value: "all", ref: allRef2},
-                                {label: "HAI", value: "hai", ref: haiRef2},
+                                {label: "HCI/HAI", value: "hci", ref: hciRef2},
+                                {label: "AI/ML/NLP", value: "ai", ref: aiRef2},
                                 {label: "Creativity", value: "creativity", ref: creativityRef},
                                 {label: "Learning", value: "learning", ref: learningRef},
-                                {label: "AI Ethics", value: "ethics", ref: ethicsRef},
-                                {label: "Others", value: "others", ref: othersRef2}
+                                {label: "AI Ethics", value: "ethics", ref: ethicsRef}
                             ]}
                         />
                         <SegmentedControl

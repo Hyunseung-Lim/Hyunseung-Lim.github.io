@@ -20,7 +20,7 @@
     "venue": "CHI 2027 (to appear)",
     "award": "",
     "year": 2027,
-    "field": ["hai", "creativity"],
+    "field": ["hci", "creativity"],
     "type": "conference",
     "pdf": "hyunseung_chi_2027.pdf",
     "doi": "https://arxiv.org/abs/2612.31810",
@@ -34,7 +34,7 @@
     "venue": "GenAI4World@COLM2026",
     "award": "",
     "year": 2026,
-    "field": ["hai", "ethics"],
+    "field": ["ai", "ethics"],
     "type": "workshop",
     "pdf": "junyeong_colm_2026.pdf",
     "doi": "https://arxiv.org/abs/2608.01780",
@@ -49,7 +49,7 @@
     "venue": "GenAICreativity@ICML2026",
     "award": "",
     "year": 2026,
-    "field": ["hai", "creativity"],
+    "field": ["ai", "creativity"],
     "type": "workshop",
     "pdf": "hyunseung_icml_2026.pdf",
     "doi": "",
@@ -64,7 +64,7 @@
     "venue": "DIS 2026",
     "award": "",
     "year": 2026,
-    "field": ["others"],
+    "field": ["hci"],
     "type": "conference",
     "pdf": "sooyohn_dis_2026.pdf",
     "doi": "https://dl.acm.org/doi/full/10.1145/3800645.3812925",
@@ -78,7 +78,7 @@
     "venue": "LAK 2026 Poster",
     "year": 2026,
     "field": [
-      "hai",
+      "hci",
       "learning"
     ],
     "type": "poster",
@@ -97,7 +97,7 @@
     "award": "",
     "year": 2026,
     "field": [
-      "hai",
+      "hci",
       "creativity"
     ],
     "type": "conference",
@@ -114,7 +114,7 @@
     "award": "🏆 Best Paper",
     "year": 2026,
     "field": [
-      "hai",
+      "hci",
       "learning"
     ],
     "type": "conference",
@@ -131,7 +131,7 @@
     "award": "🏆 Honorable Mention",
     "year": 2026,
     "field": [
-      "hai",
+      "hci",
       "ethics"
     ],
     "type": "conference",
@@ -150,7 +150,7 @@
     "award": "",
     "year": 2026,
     "field": [
-      "hai",
+      "hci",
       "creativity",
       "learning"
     ],
@@ -169,7 +169,7 @@
     "award": "",
     "year": 2026,
     "field": [
-      "hai"
+      "hci"
     ],
     "type": "journal",
     "pdf": "donggun_ijhcs_2026.pdf",
@@ -186,7 +186,7 @@
     "award": "",
     "year": 2025,
     "field": [
-      "hai"
+      "ai"
     ],
     "type": "conference",
     "pdf": "hyunseung_neurips_2025.pdf",
@@ -202,7 +202,7 @@
     "award": "🏆 SAC Highlight",
     "year": 2025,
     "field": [
-      "hai"
+      "ai"
     ],
     "type": "conference",
     "pdf": "hyungyu_emnlp_2025.pdf",
@@ -218,7 +218,7 @@
     "award": "",
     "year": 2025,
     "field": [
-      "hai",
+      "ai",
       "ethics"
     ],
     "type": "conference",
@@ -235,6 +235,7 @@
     "award": "",
     "year": 2025,
     "field": [
+      "hci",
       "ethics"
     ],
     "type": "poster",
@@ -251,7 +252,7 @@
     "award": "",
     "year": 2025,
     "field": [
-      "hai",
+      "ai",
       "learning"
     ],
     "type": "conference",
@@ -270,7 +271,7 @@
     "award": "",
     "year": 2025,
     "field": [
-      "hai",
+      "hci",
       "ethics"
     ],
     "type": "conference",
@@ -303,7 +304,7 @@
     "venue": "CSCW 2024 Poster",
     "year": 2024,
     "field": [
-      "hai",
+      "hci",
       "creativity"
     ],
     "type": "poster",
@@ -319,7 +320,7 @@
     "venue": "CSCW 2024",
     "year": 2024,
     "field": [
-      "others"
+      "hci"
     ],
     "type": "journal",
     "pdf": "chowon_cscw_2024.pdf",
@@ -335,7 +336,7 @@
     "venue": "DIS 2024",
     "year": 2024,
     "field": [
-      "hai",
+      "hci",
       "creativity"
     ],
     "type": "conference",
@@ -351,7 +352,7 @@
     "venue": "CustomNLP4U@EMNLP2024",
     "year": 2024,
     "field": [
-      "hai",
+      "ai",
       "learning"
     ],
     "type": "workshop",
@@ -368,7 +369,7 @@
     "venue": "HEAL@CHI'24",
     "year": 2024,
     "field": [
-      "hai",
+      "hci",
       "creativity"
     ],
     "type": "workshop",
@@ -385,7 +386,7 @@
     "venue": "L@S 2023 WIP",
     "year": 2023,
     "field": [
-      "hai",
+      "hci",
       "learning"
     ],
     "type": "poster",
@@ -401,7 +402,7 @@
     "venue": "CHI 2023",
     "year": 2023,
     "field": [
-      "others"
+      "hci"
     ],
     "type": "conference",
     "pdf": "dasom_chi_2023.pdf",
@@ -416,7 +417,7 @@
     "venue": "BigComp 2023 Workshop",
     "year": 2023,
     "field": [
-      "others"
+      "hci"
     ],
     "type": "workshop",
     "pdf": "kwangyoung_bigcomp_2023.pdf",
@@ -432,7 +433,7 @@
     "venue": "Interactions",
     "year": 2022,
     "field": [
-      "others"
+      "hci"
     ],
     "type": "",
     "pdf": "seungwoo_interaction_2022.pdf",
@@ -449,7 +450,7 @@
     "award": "",
     "year": 2021,
     "field": [
-      "others"
+      "hci"
     ],
     "type": "conference",
     "pdf": "seungwoo_chi_2021.pdf",
