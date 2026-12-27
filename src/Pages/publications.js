@@ -231,6 +231,10 @@ export const Publications = (props) => {
                                                 </div>
                                                 <div ref={fadeInRef} className="venue-links">
                                                     <span className="venue-text">{publication.venue}</span>
+                                                    {/* A track name after the venue, in regular weight: "NeurIPS 2025 Datasets and Benchmarks Track". */}
+                                                    {publication.venueNote && (
+                                                        <span className="venue-note">{publication.venueNote}</span>
+                                                    )}
                                                     {/* Plain text after the venue, desktop only: "Special Issue on AI-Generated Personas" (the title up to its colon;
                                                         the full title is the tooltip). */}
                                                     {publication.specialIssue && !isMobile && (

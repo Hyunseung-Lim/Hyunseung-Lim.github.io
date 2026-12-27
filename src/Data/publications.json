@@ -182,7 +182,8 @@
     "title": "PANORAMA: A Dataset and Benchmarks Capturing Decision Trails and Rationales in Patent Examination",
     "project": "/projects/panorama",
     "author": "Hyunseung Lim, Sooyohn Nam, Sungmin Na, Ji Yong Cho, June Yong Yang, Hyungyu Shin, Yoonjoo Lee, Juho Kim, Moontae Lee, Hwajung Hong",
-    "venue": "NeurIPS 2025 Datasets and Benchmarks Track",
+    "venue": "NeurIPS 2025",
+    "venueNote": "Datasets and Benchmarks Track",
     "award": "",
     "year": 2025,
     "field": [

@@ -1145,7 +1145,9 @@
 }
 
 /* Special issue, run in after the venue with no separator ("IJHCS Special Issue on …"): the venue's color in
-   regular weight, so the bold venue name still stands out. Desktop only (publications.js). */
+   regular weight, so the bold venue name still stands out. Desktop only (publications.js).
+   A track name (.venue-note, "NeurIPS 2025 Datasets and Benchmarks Track") looks the same and also shows on mobile. */
+.publication .venue-links > .venue-note,
 .publication .venue-links > .special-issue {
     font-weight: 400;
     white-space: nowrap;

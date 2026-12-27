@@ -212,7 +212,7 @@ function buildRecords(pubs) {
       date,
       type: pub.type || (isJournal ? 'journal' : ''),
       isJournal,
-      venueShort: pub.venue || '',
+      venueShort: [pub.venue, pub.venueNote].filter(Boolean).join(' '),
       venueFull,
       award: pub.award || '',
       pdfUrl,

@@ -136,6 +136,12 @@
       text-align: left;
     }
 
+    /* The row is inline text here, so the track name wraps with it instead of pushing the venue apart. */
+    .publication .venue-links > .venue-note {
+      white-space: normal;
+      margin-left: 0.15rem; /* the flex gap is gone here; keep a word space after the venue */
+    }
+
     .publication .venue-links > .venue-link {
       display: none;
     }
